@@ -3,80 +3,71 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071321">
 <title>SPIRIT PREDICTOR</title>
 <style>
 :root{color-scheme:dark;--bg:#071321;--card:#10243a;--line:#24435e;--green:#35d58a;--blue:#43b9ed;--muted:#9bb2c8}
 *{box-sizing:border-box}
-body{margin:0;padding:13px;background:linear-gradient(160deg,#06101d,#0b2033);color:#f1f7ff;font:14px system-ui,Arial}
+body{margin:0;padding:12px;background:linear-gradient(155deg,#06101d,#0b2033);color:#f1f7ff;font:14px system-ui,Arial}
 main{max-width:650px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;margin:5px 0 15px}
+header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 16px}
 h1{font-size:21px;letter-spacing:1px;margin:0}
-h2{font-size:13px;letter-spacing:.8px;color:#b9d5eb;margin:0 0 12px}
-p{line-height:1.5}
-.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin:11px 0;box-shadow:0 7px 20px #0003}
-.status{font-size:11px;color:var(--green)}
+h2{font-size:12px;letter-spacing:.8px;color:#b9d5eb;margin:0 0 12px}
+p{line-height:1.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0;box-shadow:0 7px 20px #0003}
+.status{font-size:11px;color:var(--green);margin-top:4px}
 .muted{color:var(--muted);font-size:12px}
 .big{font-size:23px;font-weight:750}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.metric{background:#091a2b;border-radius:11px;padding:11px;min-width:0}
+.metric{background:#091a2b;border-radius:11px;padding:10px;min-width:0}
 .metric span{display:block;font-size:11px;color:var(--muted)}
 .metric strong{display:block;font-size:19px;margin-top:5px;overflow-wrap:anywhere}
-.green{color:var(--green)}
-.blue{color:var(--blue)}
-input,button{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#071827;color:white;font:inherit;margin-top:8px}
-button{background:#117c53;border:0;font-weight:700}
-button:active{opacity:.75}
+.green{color:var(--green)}.blue{color:var(--blue)}
+button{width:100%;padding:12px;border:0;border-radius:10px;background:#117c53;color:white;font-weight:750;font-size:14px;margin-top:8px}
+button:active{opacity:.7}
 .results{display:flex;flex-wrap:wrap;gap:6px}
 .chip{background:#1b3b55;border-radius:8px;padding:7px 9px;font-size:12px}
-.signal{border:1px solid #286448;background:#0c2b28}
-.notice{font-size:11px;color:#c1cbd5}
+.signal{border-color:#286448;background:#0c2b28}
 .footer{text-align:center;color:var(--muted);font-size:10px;padding:15px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:5px}
 </style>
 </head>
 <body>
 <main>
 <header>
  <div>
-  <h1>SPIRIT PREDICTOR</h1>
-  <div class="status">● MOTEUR DISPONIBLE</div>
+  <h1>✈ SPIRIT PREDICTOR</h1>
+  <div class="status"><span class="dot"></span>MOTEUR DISPONIBLE</div>
  </div>
  <div class="muted" id="clock">--:--:--</div>
 </header>
 
 <section class="card">
  <h2>MOTEUR CENTRAL</h2>
- <div class="big green" id="engine">EN ATTENTE</div>
- <p class="muted" id="engineInfo">Importe ton historique Lucky Jet pour démarrer l'analyse.</p>
- <button id="start">DÉMARRER L'ANALYSE</button>
+ <div class="big green" id="engine">INITIALISATION...</div>
+ <p class="muted" id="engineInfo">Connexion à GameData365 en cours.</p>
+ <button id="start">ACTUALISER LES DONNÉES</button>
+ <p class="muted" id="connection">Connexion en attente...</p>
 </section>
 
 <div class="grid">
  <section class="card">
   <h2>LIVE TRACKER</h2>
-  <div class="big blue" id="tracker">INACTIF</div>
-  <p class="muted">Importation et suivi de l'historique.</p>
+  <div class="big blue" id="tracker">EN ATTENTE</div>
+  <p class="muted" id="liveInfo">Recherche du dernier résultat.</p>
  </section>
  <section class="card">
   <h2>MATH ENGINE</h2>
   <div class="big green" id="math">PRÊT</div>
-  <p class="muted">Calculs statistiques des résultats chargés.</p>
+  <p class="muted">Analyse statistique des manches reçues.</p>
  </section>
 </div>
 
 <section class="card">
- <h2>IMPORTER LES RÉSULTATS LUCKY JET</h2>
- <p class="muted">Choisis un fichier JSON enregistré sur ton téléphone.</p>
- <input id="file" type="file" accept=".json,application/json">
- <button id="import">IMPORTER LES RÉSULTATS</button>
- <p class="muted" id="message">Aucun fichier importé.</p>
-</section>
-
-<section class="card">
  <h2>STATISTIQUES HISTORIQUES</h2>
  <div class="grid">
-  <div class="metric"><span>Nombre de tours</span><strong id="count">—</strong></div>
+  <div class="metric"><span>Nombre de manches</span><strong id="count">0</strong></div>
   <div class="metric"><span>Moyenne</span><strong id="average">—</strong></div>
   <div class="metric"><span>Médiane</span><strong id="median">—</strong></div>
   <div class="metric"><span>Dernier coefficient</span><strong id="latest">—</strong></div>
@@ -86,14 +77,14 @@ button:active{opacity:.75}
 <div class="grid">
  <section class="card signal">
   <h2>ASSURANCE</h2>
-  <div class="big green">OBSERVATION</div>
-  <p class="muted" id="assurance">En attente de données.</p>
+  <div class="big green" id="assureValue">EN ATTENTE</div>
+  <p class="muted" id="assurance">Chargement des données.</p>
   <div class="muted" id="timeA">--:--:--</div>
  </section>
  <section class="card">
   <h2>NON-ASSURANCE</h2>
-  <div class="big blue">EXPÉRIMENTAL</div>
-  <p class="muted" id="nonassurance">En attente de données.</p>
+  <div class="big blue" id="nonValue">EN ATTENTE</div>
+  <p class="muted" id="nonassurance">Chargement des données.</p>
   <div class="muted" id="timeB">--:--:--</div>
  </section>
 </div>
@@ -106,121 +97,196 @@ button:active{opacity:.75}
   <div class="metric"><span>2 à 4,99×</span><strong>—</strong></div>
   <div class="metric"><span>5 à 9,99×</span><strong>—</strong></div>
   <div class="metric"><span>10× et plus</span><strong>—</strong></div>
- </div>
+</div>
 </section>
 
 <section class="card">
- <h2>DERNIERS RÉSULTATS IMPORTÉS</h2>
- <div class="results" id="recent">Aucun résultat chargé.</div>
+ <h2>DERNIÈRES MANCHES LUCKY JET</h2>
+ <div class="results" id="rounds">
+  <span class="muted">Aucun résultat chargé.</span>
+ </div>
+ <p class="muted" id="historyInfo">Historique en attente.</p>
 </section>
 
 <section class="card">
  <h2>ASSISTANT IA</h2>
- <p class="muted">Espace réservé à la future connexion de l'assistant IA.</p>
- <input id="question" placeholder="Écris ta question ici...">
- <button id="ask">ENVOYER</button>
- <p class="muted" id="answer">L'assistant IA n'est pas encore connecté.</p>
+ <p class="muted">Le moteur analyse les résultats disponibles et présente des estimations statistiques expérimentales.</p>
+ <div class="metric">
+  <span>État de l'analyse</span>
+  <strong id="assistantStatus">En attente</strong>
+ </div>
 </section>
 
-<section class="card">
- <h2>CONFIGURATION DES SOURCES</h2>
- <label class="muted">Adresse de l'API Lucky Jet</label>
- <input id="api" value="https://api.gamedata365.com/v1/crash/live?game=lucky_jet">
- <p class="notice">Adresse enregistrée dans cette page. La connexion en direct nécessite une API autorisée et disponible.</p>
- <label class="muted">Documentation de la source</label>
- <input id="docs" placeholder="Adresse de la documentation API">
- <p class="notice">Ne colle jamais de clé secrète dans cette page publique.</p>
-</section>
-
-<div class="footer">SPIRIT PREDICTOR · Analyse statistique expérimentale · Aucun gain garanti</div>
+<p class="footer">SPIRIT PREDICTOR · LUCKY JET<br>
+Estimations statistiques expérimentales. Aucun résultat futur n'est garanti.</p>
 </main>
 
 <script>
+const WORKER="https://spirit-predictor-heart-b531.yorambadah.workers.dev";
+let rounds=[];
+let busy=false;
+let lastHistory=0;
+
 const $=id=>document.getElementById(id);
-let values=[];
+const number=v=>{
+ if(typeof v==="number")return v;
+ if(typeof v==="string")return Number(v.replace(",","."));
+ return NaN;
+};
 
-function clock(){
- const t=new Date().toLocaleTimeString('fr-FR',{hour12:false});
- $('clock').textContent=t;
-}
-clock();
-setInterval(clock,1000);
-
-function fmt(n){
- return Number(n).toLocaleString('fr-FR',{maximumFractionDigits:2})+'×';
-}
-function median(a){
- const s=[...a].sort((x,y)=>x-y);
- const m=Math.floor(s.length/2);
- return s.length%2?s[m]:(s[m-1]+s[m])/2;
+function extractRounds(data){
+ let root=data?.donnees||data?.data||data;
+ let list=root?.rounds||root?.history||root?.results||[];
+ if(!Array.isArray(list))list=[];
+ return list.map(r=>({
+  id:r.round_id||r.id||r.roundId||"",
+  value:number(r.multiplier??r.multiplicateur??r.coefficient??r.result),
+  time:r.timestamp||r.created_at||r.time||""
+ })).filter(r=>Number.isFinite(r.value)&&r.value>=1);
 }
 
-function analyze(){
- if(!values.length){
-  $('message').textContent='Importe un fichier JSON pour commencer.';
-  return;
+function extractLive(data){
+ let root=data?.donnees||data?.data||data;
+ let games=root?.games||root?.jeux||[];
+ let latest=root?.latest;
+ if(!latest&&Array.isArray(games)&&games.length)
+  latest=games[0]?.latest;
+ if(!latest&&root?.round_id)latest=root;
+ if(!latest)return null;
+ const value=number(latest.multiplier??latest.multiplicateur??latest.coefficient);
+ if(!Number.isFinite(value))return null;
+ return {
+  id:latest.round_id||latest.id||"",
+  value,
+  time:latest.timestamp||""
+ };
+}
+
+function merge(list){
+ const map=new Map();
+ [...rounds,...list].forEach(r=>{
+  const key=r.id||r.time+"_"+r.value;
+  if(key)map.set(key,r);
+ });
+ rounds=[...map.values()]
+  .sort((a,b)=>new Date(b.time||0)-new Date(a.time||0))
+  .slice(0,300);
+}
+
+function fmt(v){
+ return Number(v).toFixed(2).replace(".",",")+"×";
+}
+function timeNow(){
+ return new Date().toLocaleTimeString("fr-FR",{hour12:false});
+}
+function percentile(values,p){
+ const a=[...values].sort((x,y)=>x-y);
+ return a[Math.floor((a.length-1)*p)];
+}
+function render(){
+ const values=rounds.map(r=>r.value);
+ $("count").textContent=values.length;
+ if(!values.length)return;
+
+ const avg=values.reduce((a,b)=>a+b,0)/values.length;
+ const med=percentile(values,.5);
+ $("average").textContent=fmt(avg);
+ $("median").textContent=fmt(med);
+ $("latest").textContent=fmt(values[0]);
+ $("math").textContent="ACTIF";
+
+ const bins=[
+  values.filter(x=>x<1.5).length,
+  values.filter(x=>x>=1.5&&x<2).length,
+  values.filter(x=>x>=2&&x<5).length,
+  values.filter(x=>x>=5&&x<10).length,
+  values.filter(x=>x>=10).length
+ ];
+ const labels=["1,00 à 1,49×","1,50 à 1,99×","2 à 4,99×","5 à 9,99×","10× et plus"];
+ $("distribution").innerHTML=labels.map((label,i)=>
+  `<div class="metric"><span>${label}</span><strong>${bins[i]}</strong></div>`
+ ).join("");
+
+ $("rounds").innerHTML=rounds.slice(0,20).map(r=>
+  `<span class="chip">${fmt(r.value)}</span>`
+ ).join("");
+
+ if(values.length>=10){
+  const recent=values.slice(0,30);
+  const safe=percentile(recent,.25);
+  const open=percentile(recent,.60);
+  $("assureValue").textContent=fmt(Math.max(1.10,safe));
+  $("nonValue").textContent=fmt(Math.max(1.20,open));
+  $("assurance").textContent="Estimation prudente issue du quart inférieur des 30 dernières manches. Pas une garantie.";
+  $("nonassurance").textContent="Estimation plus ambitieuse issue de la distribution récente. Risque plus élevé.";
+  $("timeA").textContent="Calcul : "+timeNow();
+  $("timeB").textContent="Calcul : "+timeNow();
+  $("assistantStatus").textContent="Analyse de "+values.length+" manches";
+ }else{
+  $("assureValue").textContent="EN ATTENTE";
+  $("nonValue").textContent="EN ATTENTE";
+  $("assurance").textContent="Il faut au moins 10 manches.";
+  $("nonassurance").textContent="Il faut au moins 10 manches.";
  }
- const a=values;
- const sum=a.reduce((x,y)=>x+y,0);
- $('count').textContent=a.length;
- $('average').textContent=fmt(sum/a.length);
- $('median').textContent=fmt(median(a));
- $('latest').textContent=fmt(a[0]);
-
- const ranges=[[1,1.5],[1.5,2],[2,5],[5,10],[10,Infinity]];
- $('distribution').innerHTML=ranges.map(([min,max])=>{
-  const n=a.filter(v=>v>=min&&v<max).length;
-  const pct=(100*n/a.length).toFixed(1).replace('.',',');
-  return `<div class="metric"><span>${min.toLocaleString('fr-FR')} à ${max===Infinity?'plus':max.toLocaleString('fr-FR')}×</span><strong>${pct}%</strong></div>`;
- }).join('');
-
- $('recent').innerHTML=a.slice(0,30).map(v=>`<span class="chip">${fmt(v)}</span>`).join('');
- $('engine').textContent='ANALYSE ACTIVE';
- $('engineInfo').textContent='Historique analysé : '+a.length+' tours.';
- $('tracker').textContent='HISTORIQUE CHARGÉ';
- $('math').textContent='CALCUL TERMINÉ';
-
- const low=a.filter(v=>v<2).length;
- const pct=(100*low/a.length).toFixed(1).replace('.',',');
- $('assurance').textContent='Tours inférieurs à 2× dans l’historique : '+pct+'%. Ce chiffre ne garantit pas le prochain tour.';
- $('nonassurance').textContent='Dernier coefficient importé : '+fmt(a[0])+'. Observation uniquement, sans prédiction fiable.';
- const now=new Date().toLocaleTimeString('fr-FR',{hour12:false});
- $('timeA').textContent='Analyse : '+now;
- $('timeB').textContent='Analyse : '+now;
- $('message').textContent='Import réussi : '+a.length+' coefficients analysés.';
 }
 
-$('import').addEventListener('click',async()=>{
- const f=$('file').files[0];
- if(!f){$('message').textContent='Choisis d’abord un fichier JSON.';return;}
+async function getJSON(path){
+ const response=await fetch(WORKER+path,{cache:"no-store"});
+ const data=await response.json();
+ if(!response.ok||data.statut==="erreur")
+  throw new Error(data.message||"Erreur du serveur");
+ return data;
+}
+
+async function loadHistory(){
+ const data=await getJSON("/history?limit=50");
+ const list=extractRounds(data);
+ if(list.length===0)throw new Error("Aucune manche trouvée dans l'historique");
+ merge(list);
+ lastHistory=Date.now();
+ $("historyInfo").textContent=list.length+" manches reçues depuis GameData365.";
+ render();
+}
+
+async function loadLive(){
+ const data=await getJSON("/live");
+ const r=extractLive(data);
+ if(r){
+  merge([r]);
+  $("tracker").textContent=fmt(r.value);
+  $("liveInfo").textContent="Dernière manche : "+(r.time||"heure non fournie");
+  render();
+ }
+}
+
+async function refresh(forceHistory=false){
+ if(busy)return;
+ busy=true;
+ $("engine").textContent="CONNEXION...";
+ $("connection").textContent="Récupération des données...";
  try{
-  const obj=JSON.parse(await f.text());
-  const rows=Array.isArray(obj)?obj:
-   Array.isArray(obj.rows)?obj.rows:
-   Array.isArray(obj.data)?obj.data:[];
-  const found=rows.map(r=>Number(typeof r==='number'?r:
-   (r.multiplier??r.coefficient??r.value)))
-   .filter(v=>Number.isFinite(v)&&v>=1);
-  if(!found.length)throw new Error('Aucun coefficient reconnu dans le fichier.');
-  values=found;
-  analyze();
- }catch(e){
-  $('message').textContent='Erreur : '+e.message;
+  await loadLive();
+  if(forceHistory||!lastHistory||Date.now()-lastHistory>180000){
+   await loadHistory();
+  }
+  $("engine").textContent="MOTEUR ACTIF";
+  $("engineInfo").textContent="Données Lucky Jet reçues et analysées.";
+  $("connection").textContent="Connexion réussie · "+timeNow();
+  $("assistantStatus").textContent="Moteur statistique opérationnel";
+ }catch(error){
+  $("engine").textContent="CONNEXION À VÉRIFIER";
+  $("engineInfo").textContent=error.message;
+  $("connection").textContent="Erreur : "+error.message;
+  $("tracker").textContent="EN ATTENTE";
  }
-});
+ busy=false;
+}
 
-$('start').addEventListener('click',()=>{
- if(values.length)analyze();
- else{
-  $('engine').textContent='EN ATTENTE DES DONNÉES';
-  $('engineInfo').textContent='Choisis ton fichier JSON puis appuie sur IMPORTER LES RÉSULTATS.';
- }
-});
-
-$('ask').addEventListener('click',()=>{
- $('answer').textContent='L’assistant IA nécessite une connexion sécurisée à un service IA. Il n’est pas encore connecté.';
-});
-
+$("start").addEventListener("click",()=>refresh(true));
+setInterval(()=>{$("clock").textContent=timeNow()},1000);
+setInterval(()=>refresh(false),30000);
+$("clock").textContent=timeNow();
+refresh(true);
 </script>
 </body>
 </html>
