@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071321">
+<title>SPIRIT PREDICTOR</title>
+<style>
+:root{color-scheme:dark;--bg:#071321;--card:#102236;--line:#203a52;--green:#35d07f;--muted:#9bb0c3}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#071321,#0a1928);color:#eef6ff;font:15px system-ui,Arial,sans-serif;padding:16px}
+main{max-width:720px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+h1{font-size:21px;letter-spacing:1px;margin:0}.status{color:var(--green);font-size:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 8px 24px #0003}
+h2{font-size:14px;letter-spacing:.7px;margin:0 0 10px;color:#b9d3e9}.big{font-size:25px;font-weight:700}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+input,button{font:inherit;border-radius:10px;padding:11px;width:100%;border:1px solid var(--line);background:#081827;color:#fff}
+button{background:#147a50;border:0;font-weight:700;margin-top:10px}button:active{opacity:.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#091a2a;border-radius:12px;padding:12px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:21px;margin-top:4px}
+.results{display:flex;flex-wrap:wrap;gap:7px}.chip{padding:7px 9px;border-radius:9px;background:#18344d;font-weight:600;font-size:13px}
+.notice{border-left:3px solid #e4b64c;padding-left:10px}.footer{text-align:center;color:var(--muted);font-size:11px;margin:20px 0}
+@media(max-width:420px){body{padding:12px}.grid{gap:8px}.metric strong{font-size:18px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><h1>SPIRIT PREDICTOR</h1><div class="status">● TABLEAU DE BORD</div></div><div id="clock" class="muted"></div></header>
+<section class="card"><h2>MOTEUR CENTRAL</h2><div class="big" id="state">En attente des données</div><p class="muted">Importe le fichier JSON des derniers tours Lucky Jet pour afficher leur historique et leurs statistiques.</p></section>
+<section class="card"><h2>LIVE TRACKER · IMPORT HISTORIQUE</h2><p class="muted">Choisis le fichier JSON téléchargé sur ton téléphone.</p><input id="file" type="file" accept=".json,application/json"><button id="load">Importer les résultats</button><p id="message" class="muted">Aucun fichier importé.</p></section>
+<section class="card"><h2>MATH ENGINE · STATISTIQUES HISTORIQUES</h2><div class="grid">
+<div class="metric"><span>Nombre de tours</span><strong id="count">—</strong></div>
+<div class="metric"><span>Moyenne</span><strong id="avg">—</strong></div>
+<div class="metric"><span>Médiane</span><strong id="median">—</strong></div>
+<div class="metric"><span>Dernier coefficient</span><strong id="latest">—</strong></div>
+</div></section>
+<section class="card"><h2>RÉPARTITION DES COEFFICIENTS</h2><div class="grid" id="buckets">
+<div class="metric"><span>1,00 à 1,49×</span><strong>—</strong></div><div class="metric"><span>1,50 à 1,99×</span><strong>—</strong></div>
+<div class="metric"><span>2 à 4,99×</span><strong>—</strong></div><div class="metric"><span>5 à 9,99×</span><strong>—</strong></div>
+<div class="metric"><span>10× et plus</span><strong>—</strong></div></div></section>
+<section class="card"><h2>ASSURANCE</h2><div class="big">Aucun signal garanti</div><p class="muted">Cette zone ne donne aucune garantie de gain. Un jeu crash reste aléatoire.</p></section>
+<section class="card"><h2>NON-ASSURANCE · OBSERVATION EXPÉRIMENTALE</h2><p class="muted">Les fréquences décrivent uniquement les tours importés. Elles ne prédisent pas le prochain résultat.</p><div class="results" id="recent">Aucun résultat chargé.</div></section>
+<section class="card"><h2>ASSISTANT IA</h2><p class="muted">L'assistant IA sera configuré séparément. Ne colle jamais une clé API secrète dans cette page publique.</p></section>
+<div class="footer">SPIRIT PREDICTOR · Analyse descriptive de l'historique uniquement</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function clock(){ $('clock').textContent=new Date().toLocaleTimeString('fr-FR',{hour12:false}); }
+clock();setInterval(clock,1000);
+function fmt(n){return Number(n).toLocaleString('fr-FR',{maximumFractionDigits:2})+'×'}
+function median(a){const s=[...a].sort((x,y)=>x-y),m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2}
+$('load').addEventListener('click',async()=>{
+ const f=$('file').files[0];if(!f){$('message').textContent='Choisis d’abord un fichier JSON.';return;}
+ try{
+  const obj=JSON.parse(await f.text());
+  let rows=Array.isArray(obj)?obj:(Array.isArray(obj.rows)?obj.rows:(Array.isArray(obj.data)?obj.data:[]));
+  const vals=rows.map(r=>Number(typeof r==='number'?r:(r.multiplier??r.coefficient??r.value))).filter(v=>Number.isFinite(v)&&v>=1);
+  if(!vals.length)throw new Error('Aucun coefficient trouvé. Le fichier doit contenir une liste « rows » avec « multiplier ».');
+  const sum=vals.reduce((a,b)=>a+b,0);
+  $('count').textContent=vals.length;$('avg').textContent=fmt(sum/vals.length);$('median').textContent=fmt(median(vals));$('latest').textContent=fmt(vals[0]);
+  const ranges=[[1,1.5],[1.5,2],[2,5],[5,10],[10,Infinity]];
+  $('buckets').innerHTML=ranges.map(([a,b])=>{const n=vals.filter(v=>v>=a&&v<b).length;return `<div class="metric"><span>${a.toLocaleString('fr-FR')} à ${b===Infinity?'plus':b.toLocaleString('fr-FR')}×</span><strong>${(100*n/vals.length).toFixed(1).replace('.',',')}%</strong></div>`}).join('');
+  $('recent').innerHTML=vals.slice(0,20).map(v=>`<span class="chip">${fmt(v)}</span>`).join('');
+  $('state').textContent='Historique chargé';$('message').textContent=`Import réussi : ${vals.length} coefficients lus dans ${f.name}.`;
+ }catch(e){$('message').textContent='Erreur : '+e.message;}
+});
+</script></body></html>
