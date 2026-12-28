@@ -6,287 +6,675 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071321">
 <title>SPIRIT PREDICTOR</title>
+
 <style>
-:root{color-scheme:dark;--bg:#071321;--card:#10243a;--line:#24435e;--green:#35d58a;--blue:#43b9ed;--muted:#9bb2c8}
+:root{
+  color-scheme:dark;
+  --bg:#071321;
+  --card:#10243a;
+  --card2:#0b1c2e;
+  --line:#24435e;
+  --green:#35d58a;
+  --blue:#43b9ed;
+  --red:#ff6575;
+  --muted:#9bb2c8;
+  --white:#edf6ff;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:12px;background:linear-gradient(155deg,#06101d,#0b2033);color:#f1f7ff;font:14px system-ui,Arial}
-main{max-width:650px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 16px}
-h1{font-size:21px;letter-spacing:1px;margin:0}
-h2{font-size:12px;letter-spacing:.8px;color:#b9d5eb;margin:0 0 12px}
-p{line-height:1.45}
-.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0;box-shadow:0 7px 20px #0003}
-.status{font-size:11px;color:var(--green);margin-top:4px}
-.muted{color:var(--muted);font-size:12px}
-.big{font-size:23px;font-weight:750}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.metric{background:#091a2b;border-radius:11px;padding:10px;min-width:0}
-.metric span{display:block;font-size:11px;color:var(--muted)}
-.metric strong{display:block;font-size:19px;margin-top:5px;overflow-wrap:anywhere}
-.green{color:var(--green)}.blue{color:var(--blue)}
-button{width:100%;padding:12px;border:0;border-radius:10px;background:#117c53;color:white;font-weight:750;font-size:14px;margin-top:8px}
-button:active{opacity:.7}
-.results{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:#1b3b55;border-radius:8px;padding:7px 9px;font-size:12px}
-.signal{border-color:#286448;background:#0c2b28}
-.footer{text-align:center;color:var(--muted);font-size:10px;padding:15px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:5px}
+body{
+  margin:0;
+  padding:14px;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+}
+main{width:100%;max-width:620px;margin:auto}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:4px 0 14px;
+}
+.brand{font-size:19px;font-weight:900;letter-spacing:.4px}
+.clock{font-size:13px;color:var(--green);font-weight:700}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:12px;
+}
+.card h2{
+  font-size:13px;
+  letter-spacing:.8px;
+  margin:0 0 12px;
+  color:var(--blue);
+}
+.engine-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.engine-title{font-size:16px;font-weight:900}
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  color:var(--green);
+  font-weight:800;
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--green);
+  display:inline-block;
+}
+.engine-state{
+  font-size:17px;
+  font-weight:900;
+  margin:14px 0 5px;
+}
+.info{font-size:12px;color:var(--muted);line-height:1.5}
+button{
+  width:100%;
+  border:0;
+  border-radius:10px;
+  padding:13px;
+  margin-top:13px;
+  background:var(--green);
+  color:#062017;
+  font-size:13px;
+  font-weight:900;
+  cursor:pointer;
+}
+button:disabled{opacity:.6;cursor:wait}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.metric{
+  background:var(--card2);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:11px;
+  min-width:0;
+}
+.metric span{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:7px;
+}
+.metric strong{font-size:17px;overflow-wrap:anywhere}
+.big-value{
+  font-size:25px;
+  font-weight:900;
+  color:var(--green);
+  margin:8px 0;
+}
+.blue{color:var(--blue)}
+.warning{color:#ffc66d}
+.error{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  border:1px solid var(--line);
+  background:var(--card2);
+  border-radius:8px;
+  padding:7px 9px;
+  font-size:12px;
+  font-weight:700;
+}
+.section-note{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  margin-top:8px;
+}
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  padding:8px 0 18px;
+}
+@media(max-width:360px){
+  body{padding:10px}
+  .card{padding:12px}
+  .brand{font-size:17px}
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
- <div>
-  <h1>✈ SPIRIT PREDICTOR</h1>
-  <div class="status"><span class="dot"></span>MOTEUR DISPONIBLE</div>
- </div>
- <div class="muted" id="clock">--:--:--</div>
+  <div class="brand">✈ SPIRIT PREDICTOR</div>
+  <div class="clock" id="clock">--:--:--</div>
 </header>
 
 <section class="card">
- <h2>MOTEUR CENTRAL</h2>
- <div class="big green" id="engine">INITIALISATION...</div>
- <p class="muted" id="engineInfo">Connexion à GameData365 en cours.</p>
- <button id="start">ACTUALISER LES DONNÉES</button>
- <p class="muted" id="connection">Connexion en attente...</p>
+  <div class="engine-head">
+    <div class="engine-title">MOTEUR CENTRAL</div>
+    <div class="status"><span class="dot"></span>MOTEUR DISPONIBLE</div>
+  </div>
+  <div class="engine-state" id="engine">INITIALISATION...</div>
+  <div class="info" id="engineInfo">Préparation de la connexion GameData365.</div>
+  <button id="start">ACTUALISER LES DONNÉES</button>
+  <div class="section-note" id="connection">En attente de la première vérification.</div>
 </section>
 
-<div class="grid">
- <section class="card">
+<section class="card">
   <h2>LIVE TRACKER</h2>
-  <div class="big blue" id="tracker">EN ATTENTE</div>
-  <p class="muted" id="liveInfo">Recherche du dernier résultat.</p>
- </section>
- <section class="card">
+  <div class="big-value" id="tracker">EN ATTENTE</div>
+  <div class="info" id="liveInfo">Dernier résultat Lucky Jet non encore reçu.</div>
+  <div class="section-note" id="liveStatus">LIVE : en attente de vérification.</div>
+</section>
+
+<section class="card">
   <h2>MATH ENGINE</h2>
-  <div class="big green" id="math">PRÊT</div>
-  <p class="muted">Analyse statistique des manches reçues.</p>
- </section>
-</div>
-
-<section class="card">
- <h2>STATISTIQUES HISTORIQUES</h2>
- <div class="grid">
-  <div class="metric"><span>Nombre de manches</span><strong id="count">0</strong></div>
-  <div class="metric"><span>Moyenne</span><strong id="average">—</strong></div>
-  <div class="metric"><span>Médiane</span><strong id="median">—</strong></div>
-  <div class="metric"><span>Dernier coefficient</span><strong id="latest">—</strong></div>
- </div>
-</section>
-
-<div class="grid">
- <section class="card signal">
-  <h2>ASSURANCE</h2>
-  <div class="big green" id="assureValue">EN ATTENTE</div>
-  <p class="muted" id="assurance">Chargement des données.</p>
-  <div class="muted" id="timeA">--:--:--</div>
- </section>
- <section class="card">
-  <h2>NON-ASSURANCE</h2>
-  <div class="big blue" id="nonValue">EN ATTENTE</div>
-  <p class="muted" id="nonassurance">Chargement des données.</p>
-  <div class="muted" id="timeB">--:--:--</div>
- </section>
-</div>
-
-<section class="card">
- <h2>RÉPARTITION DES COEFFICIENTS</h2>
- <div class="grid" id="distribution">
-  <div class="metric"><span>1,00 à 1,49×</span><strong>—</strong></div>
-  <div class="metric"><span>1,50 à 1,99×</span><strong>—</strong></div>
-  <div class="metric"><span>2 à 4,99×</span><strong>—</strong></div>
-  <div class="metric"><span>5 à 9,99×</span><strong>—</strong></div>
-  <div class="metric"><span>10× et plus</span><strong>—</strong></div>
-</div>
+  <div class="grid">
+    <div class="metric">
+      <span>Manches analysées</span>
+      <strong id="count">0</strong>
+    </div>
+    <div class="metric">
+      <span>Moyenne</span>
+      <strong id="average">--</strong>
+    </div>
+    <div class="metric">
+      <span>Médiane</span>
+      <strong id="median">--</strong>
+    </div>
+    <div class="metric">
+      <span>Dernière manche connue</span>
+      <strong id="latest">--</strong>
+    </div>
+  </div>
+  <div class="section-note" id="math">En attente de l'historique.</div>
 </section>
 
 <section class="card">
- <h2>DERNIÈRES MANCHES LUCKY JET</h2>
- <div class="results" id="rounds">
-  <span class="muted">Aucun résultat chargé.</span>
- </div>
- <p class="muted" id="historyInfo">Historique en attente.</p>
+  <h2>ASSURANCE — ESTIMATION PRUDENTE</h2>
+  <div class="big-value" id="assureValue">EN ATTENTE</div>
+  <div class="info" id="assurance">
+    En attente d'un nombre suffisant de manches historiques.
+  </div>
+  <div class="section-note" id="timeA">Aucun calcul effectué.</div>
 </section>
 
 <section class="card">
- <h2>ASSISTANT IA</h2>
- <p class="muted">Le moteur analyse les résultats disponibles et présente des estimations statistiques expérimentales.</p>
- <div class="metric">
-  <span>État de l'analyse</span>
-  <strong id="assistantStatus">En attente</strong>
- </div>
+  <h2>NON-ASSURANCE — ESTIMATION EXPÉRIMENTALE</h2>
+  <div class="big-value blue" id="nonValue">EN ATTENTE</div>
+  <div class="info" id="nonassurance">
+    En attente d'un nombre suffisant de manches historiques.
+  </div>
+  <div class="section-note" id="timeB">Aucun calcul effectué.</div>
 </section>
 
-<p class="footer">SPIRIT PREDICTOR · LUCKY JET<br>
-Estimations statistiques expérimentales. Aucun résultat futur n'est garanti.</p>
+<section class="card">
+  <h2>DISTRIBUTION DES RÉSULTATS</h2>
+  <div class="grid" id="distribution">
+    <div class="metric"><span>1,00 à 1,49×</span><strong>--</strong></div>
+    <div class="metric"><span>1,50 à 1,99×</span><strong>--</strong></div>
+    <div class="metric"><span>2 à 4,99×</span><strong>--</strong></div>
+    <div class="metric"><span>5 à 9,99×</span><strong>--</strong></div>
+    <div class="metric"><span>10× et plus</span><strong>--</strong></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>HISTORIQUE DES MANCHES</h2>
+  <div class="chips" id="rounds">
+    <span class="chip">En attente des résultats</span>
+  </div>
+  <div class="section-note" id="historyInfo">Historique non encore chargé.</div>
+</section>
+
+<section class="card">
+  <h2>ASSISTANT IA</h2>
+  <div class="info" id="assistantStatus">
+    En attente des données pour effectuer l'analyse statistique.
+  </div>
+  <div class="section-note">
+    Les estimations sont expérimentales. Les résultats Lucky Jet sont aléatoires :
+    aucune cote ni aucun gain ne peut être garanti.
+  </div>
+</section>
+
+<div class="footer">SPIRIT PREDICTOR · Analyse statistique expérimentale</div>
 </main>
 
 <script>
-const WORKER="https://spirit-predictor-heart-b531.yorambadah.workers.dev";
-let rounds=[];
-let busy=false;
-let lastHistory=0;
+"use strict";
 
-const $=id=>document.getElementById(id);
-const number=v=>{
- if(typeof v==="number")return v;
- if(typeof v==="string")return Number(v.replace(",","."));
- return NaN;
+/* Adresse du Worker Cloudflare déjà configuré */
+const WORKER =
+  "https://spirit-predictor-heart-b531.yorambadah.workers.dev";
+
+const $ = id => document.getElementById(id);
+
+let rounds = [];
+let busy = false;
+let lastHistory = 0;
+let lastLiveTime = 0;
+
+const number = value => {
+  if (typeof value === "number") return value;
+  if (typeof value === "string") {
+    return Number(value.replace(",", "."));
+  }
+  return NaN;
 };
 
-function extractRounds(data){
- let root=data?.donnees||data?.data||data;
- let list=root?.rounds||root?.history||root?.results||[];
- if(!Array.isArray(list))list=[];
- return list.map(r=>({
-  id:r.round_id||r.id||r.roundId||"",
-  value:number(r.multiplier??r.multiplicateur??r.coefficient??r.result),
-  time:r.timestamp||r.created_at||r.time||""
- })).filter(r=>Number.isFinite(r.value)&&r.value>=1);
+function timeNow() {
+  return new Date().toLocaleTimeString("fr-FR", {
+    hour12: false
+  });
 }
 
-function extractLive(data){
- let root=data?.donnees||data?.data||data;
- let games=root?.games||root?.jeux||[];
- let latest=root?.latest;
- if(!latest&&Array.isArray(games)&&games.length)
-  latest=games[0]?.latest;
- if(!latest&&root?.round_id)latest=root;
- if(!latest)return null;
- const value=number(latest.multiplier??latest.multiplicateur??latest.coefficient);
- if(!Number.isFinite(value))return null;
- return {
-  id:latest.round_id||latest.id||"",
-  value,
-  time:latest.timestamp||""
- };
+function fmt(value) {
+  return Number(value).toFixed(2).replace(".", ",") + "×";
 }
 
-function merge(list){
- const map=new Map();
- [...rounds,...list].forEach(r=>{
-  const key=r.id||r.time+"_"+r.value;
-  if(key)map.set(key,r);
- });
- rounds=[...map.values()]
-  .sort((a,b)=>new Date(b.time||0)-new Date(a.time||0))
-  .slice(0,300);
+function percentile(values, p) {
+  const sorted = [...values].sort((a, b) => a - b);
+  if (!sorted.length) return 0;
+  return sorted[Math.floor((sorted.length - 1) * p)];
 }
 
-function fmt(v){
- return Number(v).toFixed(2).replace(".",",")+"×";
-}
-function timeNow(){
- return new Date().toLocaleTimeString("fr-FR",{hour12:false});
-}
-function percentile(values,p){
- const a=[...values].sort((x,y)=>x-y);
- return a[Math.floor((a.length-1)*p)];
-}
-function render(){
- const values=rounds.map(r=>r.value);
- $("count").textContent=values.length;
- if(!values.length)return;
+/* Lecture des données historiques GameData365 */
+function extractRounds(data) {
+  const root = data?.donnees || data?.data || data;
 
- const avg=values.reduce((a,b)=>a+b,0)/values.length;
- const med=percentile(values,.5);
- $("average").textContent=fmt(avg);
- $("median").textContent=fmt(med);
- $("latest").textContent=fmt(values[0]);
- $("math").textContent="ACTIF";
+  let list =
+    root?.rounds ||
+    root?.history ||
+    root?.results ||
+    root?.jeux?.[0]?.rounds ||
+    [];
 
- const bins=[
-  values.filter(x=>x<1.5).length,
-  values.filter(x=>x>=1.5&&x<2).length,
-  values.filter(x=>x>=2&&x<5).length,
-  values.filter(x=>x>=5&&x<10).length,
-  values.filter(x=>x>=10).length
- ];
- const labels=["1,00 à 1,49×","1,50 à 1,99×","2 à 4,99×","5 à 9,99×","10× et plus"];
- $("distribution").innerHTML=labels.map((label,i)=>
-  `<div class="metric"><span>${label}</span><strong>${bins[i]}</strong></div>`
- ).join("");
+  if (!Array.isArray(list)) list = [];
 
- $("rounds").innerHTML=rounds.slice(0,20).map(r=>
-  `<span class="chip">${fmt(r.value)}</span>`
- ).join("");
-
- if(values.length>=10){
-  const recent=values.slice(0,30);
-  const safe=percentile(recent,.25);
-  const open=percentile(recent,.60);
-  $("assureValue").textContent=fmt(Math.max(1.10,safe));
-  $("nonValue").textContent=fmt(Math.max(1.20,open));
-  $("assurance").textContent="Estimation prudente issue du quart inférieur des 30 dernières manches. Pas une garantie.";
-  $("nonassurance").textContent="Estimation plus ambitieuse issue de la distribution récente. Risque plus élevé.";
-  $("timeA").textContent="Calcul : "+timeNow();
-  $("timeB").textContent="Calcul : "+timeNow();
-  $("assistantStatus").textContent="Analyse de "+values.length+" manches";
- }else{
-  $("assureValue").textContent="EN ATTENTE";
-  $("nonValue").textContent="EN ATTENTE";
-  $("assurance").textContent="Il faut au moins 10 manches.";
-  $("nonassurance").textContent="Il faut au moins 10 manches.";
- }
+  return list.map(round => ({
+    id:
+      round.round_id ||
+      round.id ||
+      round.roundId ||
+      "",
+    value: number(
+      round.multiplier ??
+      round.multiplicateur ??
+      round.coefficient ??
+      round.result
+    ),
+    time:
+      round.timestamp ||
+      round.created_at ||
+      round.time ||
+      ""
+  })).filter(round =>
+    Number.isFinite(round.value) && round.value >= 1
+  );
 }
 
-async function getJSON(path){
- const response=await fetch(WORKER+path,{cache:"no-store"});
- const data=await response.json();
- if(!response.ok||data.statut==="erreur")
-  throw new Error(data.message||"Erreur du serveur");
- return data;
-}
+/* Lecture du dernier résultat LIVE */
+function extractLive(data) {
+  const root = data?.donnees || data?.data || data;
 
-async function loadHistory(){
- const data=await getJSON("/history?limit=50");
- const list=extractRounds(data);
- if(list.length===0)throw new Error("Aucune manche trouvée dans l'historique");
- merge(list);
- lastHistory=Date.now();
- $("historyInfo").textContent=list.length+" manches reçues depuis GameData365.";
- render();
-}
+  let latest = root?.latest;
 
-async function loadLive(){
- const data=await getJSON("/live");
- const r=extractLive(data);
- if(r){
-  merge([r]);
-  $("tracker").textContent=fmt(r.value);
-  $("liveInfo").textContent="Dernière manche : "+(r.time||"heure non fournie");
-  render();
- }
-}
+  const games = root?.games || root?.jeux || [];
 
-async function refresh(forceHistory=false){
- if(busy)return;
- busy=true;
- $("engine").textContent="CONNEXION...";
- $("connection").textContent="Récupération des données...";
- try{
-  await loadLive();
-  if(forceHistory||!lastHistory||Date.now()-lastHistory>180000){
-   await loadHistory();
+  if (!latest && Array.isArray(games) && games.length) {
+    latest = games[0]?.latest;
   }
-  $("engine").textContent="MOTEUR ACTIF";
-  $("engineInfo").textContent="Données Lucky Jet reçues et analysées.";
-  $("connection").textContent="Connexion réussie · "+timeNow();
-  $("assistantStatus").textContent="Moteur statistique opérationnel";
- }catch(error){
-  $("engine").textContent="CONNEXION À VÉRIFIER";
-  $("engineInfo").textContent=error.message;
-  $("connection").textContent="Erreur : "+error.message;
-  $("tracker").textContent="EN ATTENTE";
- }
- busy=false;
+
+  if (!latest && root?.round_id) {
+    latest = root;
+  }
+
+  if (!latest) return null;
+
+  const value = number(
+    latest.multiplier ??
+    latest.multiplicateur ??
+    latest.coefficient ??
+    latest.result
+  );
+
+  if (!Number.isFinite(value) || value < 1) return null;
+
+  return {
+    id: latest.round_id || latest.id || "",
+    value,
+    time: latest.timestamp || latest.created_at || ""
+  };
 }
 
-$("start").addEventListener("click",()=>refresh(true));
-setInterval(()=>{$("clock").textContent=timeNow()},1000);
-setInterval(()=>refresh(false),30000);
-$("clock").textContent=timeNow();
+/* Fusion des résultats sans doublons */
+function merge(list) {
+  const map = new Map();
+
+  [...rounds, ...list].forEach(round => {
+    const key =
+      round.id ||
+      (round.time + "_" + round.value);
+
+    if (key) map.set(key, round);
+  });
+
+  rounds = [...map.values()]
+    .sort((a, b) => {
+      const ta = Date.parse(a.time) || 0;
+      const tb = Date.parse(b.time) || 0;
+      return tb - ta;
+    })
+    .slice(0, 300);
+}
+
+/* Affichage des statistiques */
+function render() {
+  const values = rounds.map(round => round.value);
+
+  $("count").textContent = values.length;
+
+  if (!values.length) return;
+
+  const average =
+    values.reduce((sum, value) => sum + value, 0) /
+    values.length;
+
+  $("average").textContent = fmt(average);
+  $("median").textContent = fmt(percentile(values, 0.5));
+  $("latest").textContent = fmt(values[0]);
+  $("math").textContent = "Analyse statistique active.";
+
+  const bins = [
+    values.filter(x => x >= 1 && x < 1.5).length,
+    values.filter(x => x >= 1.5 && x < 2).length,
+    values.filter(x => x >= 2 && x < 5).length,
+    values.filter(x => x >= 5 && x < 10).length,
+    values.filter(x => x >= 10).length
+  ];
+
+  const labels = [
+    "1,00 à 1,49×",
+    "1,50 à 1,99×",
+    "2 à 4,99×",
+    "5 à 9,99×",
+    "10× et plus"
+  ];
+
+  $("distribution").innerHTML = labels.map((label, index) => `
+    <div class="metric">
+      <span>${label}</span>
+      <strong>${bins[index]}</strong>
+    </div>
+  `).join("");
+
+  $("rounds").innerHTML = rounds.slice(0, 20).map(round => `
+    <span class="chip">${fmt(round.value)}</span>
+  `).join("");
+
+  if (values.length >= 10) {
+    const recent = values.slice(0, 30);
+    const cautious = percentile(recent, 0.25);
+    const experimental = percentile(recent, 0.60);
+
+    $("assureValue").textContent =
+      fmt(Math.max(1.10, cautious));
+
+    $("nonValue").textContent =
+      fmt(Math.max(1.20, experimental));
+
+    $("assurance").textContent =
+      "Estimation prudente calculée à partir du quart inférieur des manches récentes. Ce n'est pas une garantie.";
+
+    $("nonassurance").textContent =
+      "Estimation expérimentale issue de la distribution récente. Elle comporte un risque plus élevé.";
+
+    $("timeA").textContent = "Calcul : " + timeNow();
+    $("timeB").textContent = "Calcul : " + timeNow();
+
+    $("assistantStatus").textContent =
+      "Analyse statistique de " + values.length +
+      " manches disponibles.";
+  } else {
+    $("assureValue").textContent = "EN ATTENTE";
+    $("nonValue").textContent = "EN ATTENTE";
+
+    $("assurance").textContent =
+      "Il faut au moins 10 manches historiques pour calculer cette estimation.";
+
+    $("nonassurance").textContent =
+      "Il faut au moins 10 manches historiques pour calculer cette estimation.";
+
+    $("assistantStatus").textContent =
+      "Encore " + (10 - values.length) +
+      " manche(s) nécessaire(s) pour les estimations.";
+  }
+}
+
+/* Requête réseau avec diagnostic HTTP */
+async function getJSON(path) {
+  let response;
+
+  try {
+    response = await fetch(WORKER + path, {
+      method: "GET",
+      mode: "cors",
+      cache: "no-store",
+      headers: {
+        "Accept": "application/json"
+      }
+    });
+  } catch (error) {
+    throw new Error(
+      "Échec réseau/navigateur sur " + path +
+      ". Vérifier CORS, réseau ou accès au Worker."
+    );
+  }
+
+  const raw = await response.text();
+
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch (error) {
+    throw new Error(
+      path + " : réponse reçue non JSON (HTTP " +
+      response.status + ")."
+    );
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      path + " : HTTP " + response.status +
+      " — " + (data.message || data.message_fr || "Erreur serveur")
+    );
+  }
+
+  if (
+    data.statut === "erreur" ||
+    data.status === "error"
+  ) {
+    throw new Error(
+      path + " : " +
+      (data.message || "Le Worker a signalé une erreur.")
+    );
+  }
+
+  return data;
+}
+
+/* Chargement indépendant de l'historique */
+async function loadHistory() {
+  const data = await getJSON("/history?limit=50");
+  const list = extractRounds(data);
+
+  if (!list.length) {
+    throw new Error(
+      "HISTORY : aucune manche exploitable reçue."
+    );
+  }
+
+  merge(list);
+  lastHistory = Date.now();
+
+  $("historyInfo").textContent =
+    list.length + " manches reçues depuis GameData365.";
+
+  render();
+
+  return list.length;
+}
+
+/* Chargement indépendant du LIVE */
+async function loadLive() {
+  const data = await getJSON("/live");
+  const result = extractLive(data);
+
+  if (!result) {
+    throw new Error(
+      "LIVE : aucun dernier multiplicateur exploitable."
+    );
+  }
+
+  merge([result]);
+  lastLiveTime = Date.now();
+
+  $("tracker").textContent = fmt(result.value);
+
+  $("liveInfo").textContent =
+    "Dernière manche : " +
+    (result.time || "heure non fournie");
+
+  $("liveStatus").textContent =
+    "LIVE : dernière donnée reçue à " + timeNow() + ".";
+
+  render();
+
+  return result;
+}
+
+/* Les deux tests fonctionnent séparément */
+async function refresh(forceHistory = false) {
+  if (busy) return;
+
+  busy = true;
+  $("start").disabled = true;
+  $("start").textContent = "ACTUALISATION...";
+
+  $("engine").textContent = "CONNEXION...";
+  $("engineInfo").textContent =
+    "Vérification des connexions LIVE et HISTORY.";
+
+  const tasks = [
+    loadLive()
+  ];
+
+  const shouldLoadHistory =
+    forceHistory ||
+    !lastHistory ||
+    Date.now() - lastHistory > 180000;
+
+  if (shouldLoadHistory) {
+    tasks.push(loadHistory());
+  }
+
+  const results = await Promise.allSettled(tasks);
+
+  const liveResult = results[0];
+  const historyResult = shouldLoadHistory ? results[1] : null;
+
+  const errors = [];
+
+  if (liveResult.status === "fulfilled") {
+    $("liveStatus").textContent =
+      "LIVE : connexion réussie.";
+  } else {
+    errors.push(liveResult.reason.message);
+    $("liveStatus").textContent =
+      "LIVE : " + liveResult.reason.message;
+    $("liveStatus").className = "section-note error";
+  }
+
+  if (shouldLoadHistory) {
+    if (historyResult.status === "fulfilled") {
+      $("historyInfo").textContent =
+        historyResult.value +
+        " manches reçues depuis GameData365.";
+    } else {
+      errors.push(historyResult.reason.message);
+      $("historyInfo").textContent =
+        "HISTORY : " + historyResult.reason.message;
+      $("historyInfo").className = "section-note error";
+    }
+  }
+
+  const liveOK = liveResult.status === "fulfilled";
+  const historyOK =
+    !shouldLoadHistory ||
+    historyResult.status === "fulfilled";
+
+  if (liveOK && historyOK) {
+    $("engine").textContent = "MOTEUR ACTIF";
+    $("engine").className = "engine-state";
+    $("engineInfo").textContent =
+      "Données Lucky Jet reçues et analysées.";
+
+    $("connection").textContent =
+      "Connexion réussie · " + timeNow();
+
+    $("assistantStatus").textContent =
+      "Moteur statistique opérationnel.";
+  } else if (liveOK || (historyResult && historyOK)) {
+    $("engine").textContent = "CONNEXION PARTIELLE";
+    $("engine").className = "engine-state warning";
+    $("engineInfo").textContent =
+      "Une connexion fonctionne. L'autre doit être vérifiée.";
+
+    $("connection").textContent =
+      errors.join(" | ");
+  } else {
+    $("engine").textContent = "CONNEXION À VÉRIFIER";
+    $("engine").className = "engine-state error";
+    $("engineInfo").textContent =
+      errors.join(" | ");
+
+    $("connection").textContent =
+      "Aucune des connexions demandées n'a abouti.";
+  }
+
+  $("start").disabled = false;
+  $("start").textContent = "ACTUALISER LES DONNÉES";
+  busy = false;
+}
+
+/* Démarrage et actualisation automatique */
+$("start").addEventListener("click", () => {
+  refresh(true);
+});
+
+function updateClock() {
+  $("clock").textContent = timeNow();
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+/* Premier chargement */
 refresh(true);
+
+/* LIVE toutes les 30 secondes.
+   HISTORY est rechargé toutes les 3 minutes. */
+setInterval(() => {
+  refresh(false);
+}, 30000);
 </script>
+
 </body>
 </html>
