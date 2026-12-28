@@ -3,678 +3,242 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071321">
-<title>SPIRIT PREDICTOR</title>
-
+<title>SPIRIT PREDICTOR — Lucky Jet</title>
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#071321;
-  --card:#10243a;
-  --card2:#0b1c2e;
-  --line:#24435e;
-  --green:#35d58a;
-  --blue:#43b9ed;
-  --red:#ff6575;
-  --muted:#9bb2c8;
-  --white:#edf6ff;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  padding:14px;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-}
-main{width:100%;max-width:620px;margin:auto}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin:4px 0 14px;
-}
-.brand{font-size:19px;font-weight:900;letter-spacing:.4px}
-.clock{font-size:13px;color:var(--green);font-weight:700}
-.card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:15px;
-  margin-bottom:12px;
-}
-.card h2{
-  font-size:13px;
-  letter-spacing:.8px;
-  margin:0 0 12px;
-  color:var(--blue);
-}
-.engine-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.engine-title{font-size:16px;font-weight:900}
-.status{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  font-size:11px;
-  color:var(--green);
-  font-weight:800;
-}
-.dot{
-  width:8px;height:8px;border-radius:50%;
-  background:var(--green);
-  display:inline-block;
-}
-.engine-state{
-  font-size:17px;
-  font-weight:900;
-  margin:14px 0 5px;
-}
-.info{font-size:12px;color:var(--muted);line-height:1.5}
-button{
-  width:100%;
-  border:0;
-  border-radius:10px;
-  padding:13px;
-  margin-top:13px;
-  background:var(--green);
-  color:#062017;
-  font-size:13px;
-  font-weight:900;
-  cursor:pointer;
-}
-button:disabled{opacity:.6;cursor:wait}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-}
-.metric{
-  background:var(--card2);
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:11px;
-  min-width:0;
-}
-.metric span{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-bottom:7px;
-}
-.metric strong{font-size:17px;overflow-wrap:anywhere}
-.big-value{
-  font-size:25px;
-  font-weight:900;
-  color:var(--green);
-  margin:8px 0;
-}
-.blue{color:var(--blue)}
-.warning{color:#ffc66d}
-.error{color:var(--red)}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{
-  border:1px solid var(--line);
-  background:var(--card2);
-  border-radius:8px;
-  padding:7px 9px;
-  font-size:12px;
-  font-weight:700;
-}
-.section-note{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.5;
-  margin-top:8px;
-}
-.footer{
-  text-align:center;
-  color:var(--muted);
-  font-size:10px;
-  padding:8px 0 18px;
-}
-@media(max-width:360px){
-  body{padding:10px}
-  .card{padding:12px}
-  .brand{font-size:17px}
-}
+:root{color-scheme:dark;--bg:#071321;--panel:#101f31;--panel2:#14263a;--line:#263b51;--text:#edf5ff;--muted:#91a5ba;--green:#31d18a;--red:#ff6677;--blue:#62b5ff;--amber:#f4c66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#17334d 0,#071321 48%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh}
+main{width:min(100%,760px);margin:auto;padding:16px 13px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 15px}.brand{font-weight:900;letter-spacing:.5px;font-size:18px}.clock{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}.card{background:linear-gradient(145deg,#12253a,#0d1b2b);border:1px solid var(--line);border-radius:17px;padding:15px;margin:11px 0;box-shadow:0 8px 28px #0002}.hero{text-align:center;padding:20px 15px}.eyebrow{font-size:11px;letter-spacing:1.2px;color:var(--muted);font-weight:800}.status{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:12px;font-weight:800}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #31d18a}.big{font-size:34px;font-weight:900;letter-spacing:-1px;margin:7px 0}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#0a1928;border:1px solid #20364b;border-radius:13px;padding:12px;min-width:0}.metric b{display:block;font-size:20px;margin-top:4px;font-variant-numeric:tabular-nums}.metric span{font-size:10px;color:var(--muted);letter-spacing:.7px;font-weight:800}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.sectionhead h2{font-size:14px;margin:0}.pill{font-size:10px;border:1px solid var(--line);border-radius:99px;padding:5px 8px;color:var(--muted)}button{border:0;border-radius:12px;background:#1e83c9;color:white;font-weight:800;padding:12px 15px;font-size:13px;cursor:pointer}button.secondary{background:#20354a;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.55}.actions{display:flex;gap:8px;flex-wrap:wrap}.estimate{border-radius:14px;padding:13px;background:#0b1a29;border:1px solid var(--line)}.estimate strong{font-size:25px;display:block;margin:5px 0}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.hidden{display:none!important}.bar{height:7px;background:#20364b;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--green);width:0}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #20364b;white-space:nowrap}th{color:var(--muted);font-size:10px;letter-spacing:.5px}.nav{display:flex;gap:8px}.nav button{flex:1}.notice{border-left:3px solid var(--amber);padding:9px 11px;background:#1d2430;border-radius:8px;color:#c8d3df}.foot{text-align:center;color:var(--muted);font-size:10px;margin:18px 0}.signalrow{display:flex;justify-content:space-between;gap:8px;align-items:center}.signalrow b{font-size:13px}.tag{font-size:10px;padding:4px 7px;border-radius:7px;background:#20364b}.tag.ok{color:var(--green)}.tag.fail{color:var(--red)}@media(min-width:600px){main{padding-top:24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero .big{font-size:42px}}
 </style>
 </head>
-
 <body>
 <main>
+<header class="top"><div class="brand">✈ SPIRIT PREDICTOR</div><div class="clock" id="clock">--:--:--</div></header>
 
-<header>
-  <div class="brand">✈ SPIRIT PREDICTOR</div>
-  <div class="clock" id="clock">--:--:--</div>
-</header>
-
-<section class="card">
-  <div class="engine-head">
-    <div class="engine-title">MOTEUR CENTRAL</div>
-    <div class="status"><span class="dot"></span>MOTEUR DISPONIBLE</div>
+<section id="home">
+ <div class="card hero">
+  <div class="status"><i class="dot"></i><span id="engine">MOTEUR EN INITIALISATION</span></div>
+  <div class="big" id="homeMain">—</div>
+  <div class="small muted" id="engineInfo">Connexion au service de données…</div>
+  <div class="actions" style="justify-content:center;margin-top:14px">
+   <button id="refresh">ACTUALISER LES DONNÉES</button>
+   <button class="secondary" id="openV6">OUVRIR LE PRÉDICTEUR V6</button>
   </div>
-  <div class="engine-state" id="engine">INITIALISATION...</div>
-  <div class="info" id="engineInfo">Préparation de la connexion GameData365.</div>
-  <button id="start">ACTUALISER LES DONNÉES</button>
-  <div class="section-note" id="connection">En attente de la première vérification.</div>
-</section>
-
-<section class="card">
-  <h2>LIVE TRACKER</h2>
-  <div class="big-value" id="tracker">EN ATTENTE</div>
-  <div class="info" id="liveInfo">Dernier résultat Lucky Jet non encore reçu.</div>
-  <div class="section-note" id="liveStatus">LIVE : en attente de vérification.</div>
-</section>
-
-<section class="card">
-  <h2>MATH ENGINE</h2>
+ </div>
+ <div class="grid">
+  <div class="metric"><span>LIVE TRACKER</span><b id="liveStatus">EN ATTENTE</b><div class="small muted" id="liveInfo">—</div></div>
+  <div class="metric"><span>MANCHES EN MÉMOIRE</span><b id="count">0</b><div class="small muted">Historique reçu</div></div>
+  <div class="metric"><span>MOYENNE</span><b id="avg">—</b></div>
+  <div class="metric"><span>MÉDIANE</span><b id="med">—</b></div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h2>ESTIMATIONS STATISTIQUES</h2><span class="pill">NON GARANTIES</span></div>
   <div class="grid">
-    <div class="metric">
-      <span>Manches analysées</span>
-      <strong id="count">0</strong>
-    </div>
-    <div class="metric">
-      <span>Moyenne</span>
-      <strong id="average">--</strong>
-    </div>
-    <div class="metric">
-      <span>Médiane</span>
-      <strong id="median">--</strong>
-    </div>
-    <div class="metric">
-      <span>Dernière manche connue</span>
-      <strong id="latest">--</strong>
-    </div>
+   <div class="estimate"><div class="eyebrow">ASSURANCE — PRUDENTE</div><strong class="green" id="assure">—</strong><div class="small muted" id="assureInfo">En attente de données suffisantes.</div></div>
+   <div class="estimate"><div class="eyebrow">NON-ASSURANCE — EXPÉRIMENTALE</div><strong class="amber" id="non">—</strong><div class="small muted" id="nonInfo">Estimation exploratoire.</div></div>
   </div>
-  <div class="section-note" id="math">En attente de l'historique.</div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h2>DISTRIBUTION DES RÉSULTATS</h2><span class="pill">HISTORIQUE CHARGÉ</span></div>
+  <div id="bins" class="small muted">Aucune donnée chargée.</div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h2>DERNIÈRES MANCHES</h2><span class="pill" id="historyInfo">—</span></div>
+  <div class="tablewrap"><table><thead><tr><th>DATE / HEURE UTC</th><th>MULTIPLICATEUR</th><th>ÉCART</th></tr></thead><tbody id="rounds"><tr><td colspan="3">En attente de l’historique…</td></tr></tbody></table></div>
+ </div>
+ <div class="card notice small">Les multiplicateurs de Lucky Jet sont aléatoires. Les calculs ci-dessus décrivent l’historique et produisent des estimations expérimentales ; ils ne prédisent pas avec certitude la prochaine manche et ne garantissent aucun gain.</div>
 </section>
 
-<section class="card">
-  <h2>ASSURANCE — ESTIMATION PRUDENTE</h2>
-  <div class="big-value" id="assureValue">EN ATTENTE</div>
-  <div class="info" id="assurance">
-    En attente d'un nombre suffisant de manches historiques.
+<section id="v6" class="hidden">
+ <div class="nav"><button class="secondary" id="homeBtn">← HOME</button><button id="refreshV6">ACTUALISER</button></div>
+ <div class="card hero">
+  <div class="status"><i class="dot"></i><span id="v6state">ANALYSE STATISTIQUE</span></div>
+  <div class="eyebrow" style="margin-top:12px">ESTIMATION EXPÉRIMENTALE — PROCHAINE MANCHE</div>
+  <div class="big" id="heroValue">—</div>
+  <div class="small muted" id="heroInfo">Calcul en attente de données.</div>
+  <div class="small muted" style="margin-top:10px" id="cycleInfo">Aucun signal publié.</div>
+ </div>
+ <div class="grid">
+  <div class="estimate"><div class="eyebrow">ASSURANCE — PRUDENTE</div><strong class="green" id="v6A">—</strong><div class="small muted" id="v6Ainfo">—</div></div>
+  <div class="estimate"><div class="eyebrow">NON-ASSURANCE — EXPÉRIMENTALE</div><strong class="amber" id="v6B">—</strong><div class="small muted" id="v6Binfo">—</div></div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h2>MATH ENGINE</h2><span class="pill">DESCRIPTIF, PAS PRÉDICTIF</span></div>
+  <div class="grid">
+   <div class="metric"><span>MOYENNE GÉOMÉTRIQUE</span><b id="mGeo">—</b></div>
+   <div class="metric"><span>RMS</span><b id="mRms">—</b></div>
+   <div class="metric"><span>ÉCART-TYPE</span><b id="mSD">—</b></div>
+   <div class="metric"><span>CV</span><b id="mCV">—</b></div>
+   <div class="metric"><span>Q25</span><b id="mQ25">—</b></div>
+   <div class="metric"><span>Q65</span><b id="mQ65">—</b></div>
+   <div class="metric"><span>INTERVALLE MÉDIAN</span><b id="mInterval">—</b></div>
+   <div class="metric"><span>STABILITÉ DES DONNÉES</span><b id="mConfidence">—</b></div>
   </div>
-  <div class="section-note" id="timeA">Aucun calcul effectué.</div>
+  <p class="small muted" id="mathExplain">Les statistiques robustes limitent l’influence des valeurs extrêmes sans supprimer les résultats réels.</p>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h2>SUIVI DES SIGNAUX</h2><span class="pill">VÉRIFICATION SUR RÉSULTAT RÉEL</span></div>
+  <div class="grid">
+   <div class="metric"><span>SIGNAUX VÉRIFIÉS</span><b id="verified">0</b></div>
+   <div class="metric"><span>EN ATTENTE</span><b id="waiting">0</b></div>
+   <div class="metric"><span>RÉUSSITES PRUDENTES</span><b id="winsA">0</b></div>
+   <div class="metric"><span>RÉUSSITES EXPÉRIMENTALES</span><b id="winsB">0</b></div>
+  </div>
+  <div class="small muted" style="margin:12px 0" id="rateInfo">Taux calculés uniquement sur les signaux vérifiés.</div>
+  <div id="signalHistory" class="small muted">Aucun signal enregistré.</div>
+ </div>
+ <div class="card notice small">Un signal reste « en attente » jusqu’à la réception d’une nouvelle manche réelle distincte. Si la source est retardée, aucune manche fictive n’est ajoutée. Les taux passés ne garantissent pas les résultats futurs.</div>
 </section>
-
-<section class="card">
-  <h2>NON-ASSURANCE — ESTIMATION EXPÉRIMENTALE</h2>
-  <div class="big-value blue" id="nonValue">EN ATTENTE</div>
-  <div class="info" id="nonassurance">
-    En attente d'un nombre suffisant de manches historiques.
-  </div>
-  <div class="section-note" id="timeB">Aucun calcul effectué.</div>
-</section>
-
-<section class="card">
-  <h2>DISTRIBUTION DES RÉSULTATS</h2>
-  <div class="grid" id="distribution">
-    <div class="metric"><span>1,00 à 1,49×</span><strong>--</strong></div>
-    <div class="metric"><span>1,50 à 1,99×</span><strong>--</strong></div>
-    <div class="metric"><span>2 à 4,99×</span><strong>--</strong></div>
-    <div class="metric"><span>5 à 9,99×</span><strong>--</strong></div>
-    <div class="metric"><span>10× et plus</span><strong>--</strong></div>
-  </div>
-</section>
-
-<section class="card">
-  <h2>HISTORIQUE DES MANCHES</h2>
-  <div class="chips" id="rounds">
-    <span class="chip">En attente des résultats</span>
-  </div>
-  <div class="section-note" id="historyInfo">Historique non encore chargé.</div>
-</section>
-
-<section class="card">
-  <h2>ASSISTANT IA</h2>
-  <div class="info" id="assistantStatus">
-    En attente des données pour effectuer l'analyse statistique.
-  </div>
-  <div class="section-note">
-    Les estimations sont expérimentales. Les résultats Lucky Jet sont aléatoires :
-    aucune cote ni aucun gain ne peut être garanti.
-  </div>
-</section>
-
-<div class="footer">SPIRIT PREDICTOR · Analyse statistique expérimentale</div>
+<div class="foot">SPIRIT PREDICTOR • Analyse expérimentale Lucky Jet • Fuseau des données : UTC</div>
 </main>
-
 <script>
 "use strict";
-
-/* Adresse du Worker Cloudflare déjà configuré */
-const WORKER =
-  "https://spirit-predictor-heart-b531.yorambadah.workers.dev";
-
-const $ = id => document.getElementById(id);
-
-let rounds = [];
-let busy = false;
-let lastHistory = 0;
-let lastLiveTime = 0;
-
-const number = value => {
-  if (typeof value === "number") return value;
-  if (typeof value === "string") {
-    return Number(value.replace(",", "."));
-  }
-  return NaN;
-};
-
-function timeNow() {
-  return new Date().toLocaleTimeString("fr-FR", {
-    hour12: false
-  });
+const WORKER="https://spirit-predictor-heart-b531.yorambadah.workers.dev";
+const STORE="spirit_predictor_v6_ledger_v3";
+const $=id=>document.getElementById(id);
+let rounds=[],signals=[],active=false,busy=false,lastHistoryAt=0,lastLiveKey="",lastSignalBase="",lastSeenKey="",lastFetchError="",lastLiveAt=0;
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):"—";
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function parseTime(v){
+ if(v===null||v===undefined||v==="")return null;
+ if(typeof v==="number")return v<1e12?v*1000:v;
+ let s=String(v).trim().replace(/\s+/g," ").replace("T"," ");
+ // Known GameData365 timestamps are UTC and may omit the Z suffix.
+ s=s.replace(/\s*:\s*/g,":").replace(/(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)$/,"$1Z").replace(" ","T");
+ let t=Date.parse(s); if(!Number.isFinite(t)){t=Date.parse(String(v).replace(/\s*:\s*/g,":").replace(" ","T")+"Z");}
+ return Number.isFinite(t)?t:null;
 }
-
-function fmt(value) {
-  return Number(value).toFixed(2).replace(".", ",") + "×";
+function unwrap(x){let v=x;for(let i=0;i<4;i++){if(v&&typeof v==="object"&&!Array.isArray(v)){let n=v.donnees??v.data??v.result;if(n&&typeof n==="object"){v=n;continue;}}break;}return v;}
+function getArray(x){
+ let v=unwrap(x);if(Array.isArray(v))return v;
+ if(!v||typeof v!=="object")return [];
+ for(const k of ["rows","rounds","history","results","items","games","data"]){if(Array.isArray(v[k]))return v[k];}
+ if(Array.isArray(v.jeux))return v.jeux;
+ return [];
 }
-
-function percentile(values, p) {
-  const sorted = [...values].sort((a, b) => a - b);
-  if (!sorted.length) return 0;
-  return sorted[Math.floor((sorted.length - 1) * p)];
+function normalize(r){
+ if(!r||typeof r!=="object")return null;
+ let val=Number(r.multiplier??r.multiplicateur??r.crash_point??r.result??r.value??r.x);
+ if(!Number.isFinite(val)||val<1)return null;
+ const rawTime=r.timestamp_utc??r.timestamp??r.created_at??r.time??r.date??r.datetime??null;
+ const ms=parseTime(rawTime);
+ const id=r.round_id??r.roundId??r.game_round_id??r.result_id??r.uuid??null;
+ return {value:val,ms,rawTime:rawTime===null?"":String(rawTime),id:id===null?"":String(id)};
 }
-
-/* Lecture des données historiques GameData365 */
-function extractRounds(data) {
-  const root = data?.donnees || data?.data || data;
-
-  let list =
-    root?.rounds ||
-    root?.history ||
-    root?.results ||
-    root?.jeux?.[0]?.rounds ||
-    [];
-
-  if (!Array.isArray(list)) list = [];
-
-  return list.map(round => ({
-    id:
-      round.round_id ||
-      round.id ||
-      round.roundId ||
-      "",
-    value: number(
-      round.multiplier ??
-      round.multiplicateur ??
-      round.coefficient ??
-      round.result
-    ),
-    time:
-      round.timestamp ||
-      round.created_at ||
-      round.time ||
-      ""
-  })).filter(round =>
-    Number.isFinite(round.value) && round.value >= 1
-  );
+function key(r){return r.id?`id:${r.id}`:`${r.ms??"no-time"}:${r.value}`;}
+function mergeRows(incoming){
+ const map=new Map(rounds.map(r=>[key(r),r]));
+ for(const raw of incoming){const r=normalize(raw);if(!r)continue;const k=key(r);if(!map.has(k))map.set(k,r);}
+ rounds=[...map.values()].sort((a,b)=>(b.ms??0)-(a.ms??0));
+ if(rounds.length>500)rounds=rounds.slice(0,500);
 }
-
-/* Lecture du dernier résultat LIVE */
-function extractLive(data) {
-  const root = data?.donnees || data?.data || data;
-
-  let latest = root?.latest;
-
-  const games = root?.games || root?.jeux || [];
-
-  if (!latest && Array.isArray(games) && games.length) {
-    latest = games[0]?.latest;
-  }
-
-  if (!latest && root?.round_id) {
-    latest = root;
-  }
-
-  if (!latest) return null;
-
-  const value = number(
-    latest.multiplier ??
-    latest.multiplicateur ??
-    latest.coefficient ??
-    latest.result
-  );
-
-  if (!Number.isFinite(value) || value < 1) return null;
-
-  return {
-    id: latest.round_id || latest.id || "",
-    value,
-    time: latest.timestamp || latest.created_at || ""
-  };
+function quantile(a,p){if(!a.length)return NaN;let s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p,l=Math.floor(i),h=Math.ceil(i);return s[l]+(s[h]-s[l])*(i-l);}
+function mean(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;}
+function median(a){return quantile(a,.5);}
+function std(a){if(a.length<2)return NaN;let m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)));}
+function analyze(){
+ const a=rounds.slice(0,200).map(r=>r.value).filter(Number.isFinite);
+ if(a.length<5)return null;
+ const logs=a.map(Math.log),q1=quantile(logs,.25),q3=quantile(logs,.75),iqr=q3-q1;
+ const lo=q1-1.5*iqr,hi=q3+1.5*iqr;
+ const robust=logs.map(x=>clamp(x,lo,hi));
+ const geo=Math.exp(mean(robust)),q25=Math.exp(quantile(logs,.25)),q65=Math.exp(quantile(logs,.65));
+ const med=median(a),avg=mean(a),sd=std(a),rms=Math.sqrt(mean(a.map(x=>x*x)));
+ const intervals=[];
+ for(let i=0;i<Math.min(rounds.length-1,100);i++){let x=rounds[i].ms,y=rounds[i+1].ms;if(x!==null&&y!==null&&x>y){let sec=(x-y)/1000;if(sec>0&&sec<3600)intervals.push(sec);}}
+ const intMed=median(intervals),cv=sd/avg;
+ // Two deterministic display thresholds based on recent log-distribution quantiles.
+ const recent=rounds.slice(0,60).map(r=>r.value),recentLogs=recent.map(Math.log);
+ const safe=Math.max(1.10,Math.min(1.75,Math.exp(quantile(recentLogs,.25)*.65)));
+ const experimental=Math.max(safe+.10,Math.min(3.50,Math.exp(quantile(recentLogs,.65)*.85)));
+ const confidence=Math.round(clamp((Math.min(a.length,100)/100)*55+(1-clamp(cv/3,0,1))*25+(intervals.length>=10?20:intervals.length*2),0,100));
+ return {a,avg,med,sd,rms,geo,q25,q65,cv,intMed,intervals,safe,experimental,confidence};
 }
-
-/* Fusion des résultats sans doublons */
-function merge(list) {
-  const map = new Map();
-
-  [...rounds, ...list].forEach(round => {
-    const key =
-      round.id ||
-      (round.time + "_" + round.value);
-
-    if (key) map.set(key, round);
-  });
-
-  rounds = [...map.values()]
-    .sort((a, b) => {
-      const ta = Date.parse(a.time) || 0;
-      const tb = Date.parse(b.time) || 0;
-      return tb - ta;
-    })
-    .slice(0, 300);
+function timeText(r){if(r.ms===null)return r.rawTime||"Heure indisponible";return new Date(r.ms).toISOString().replace("T"," ").replace(".000Z"," UTC").replace("Z"," UTC");}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({signals:signals.slice(0,150)}));}catch(e){}}
+function restore(){try{let x=JSON.parse(localStorage.getItem(STORE)||"{}");if(Array.isArray(x.signals))signals=x.signals;}catch(e){}}
+function render(){
+ const z=analyze();
+ $("count").textContent=rounds.length;
+ $("liveStatus").textContent=rounds.length?"HISTORIQUE ACTIF":"EN ATTENTE";
+ $("liveInfo").textContent=lastLiveAt?"Dernière réponse live : "+new Date(lastLiveAt).toLocaleTimeString("fr-FR"):"En attente du flux live.";
+ $("historyInfo").textContent=rounds.length+" manches";
+ $("engine").textContent=lastFetchError?"CONNEXION À VÉRIFIER":rounds.length?"MOTEUR DISPONIBLE":"EN ATTENTE DES DONNÉES";
+ $("engineInfo").textContent=lastFetchError?lastFetchError:(rounds.length?"Données reçues depuis GameData365 via le Worker.":"Aucun résultat exploitable reçu.");
+ $("homeMain").textContent=z?fmt(z.safe,2)+"×":"—";
+ if(!z){["avg","med","assure","non"].forEach(id=>$(id).textContent="—");return;}
+ $("avg").textContent=fmt(z.avg)+"×";$("med").textContent=fmt(z.med)+"×";
+ $("assure").textContent=fmt(z.safe,2)+"×";$("assureInfo").textContent="Seuil prudent calculé sur les quantiles récents.";
+ $("non").textContent=fmt(z.experimental,2)+"×";$("nonInfo").textContent="Seuil exploratoire, plus variable et non garanti.";
+ $("bins").innerHTML="";
+ const groups=[["1,00–1,49×",1,1.5],["1,50–1,99×",1.5,2],["2–4,99×",2,5],["5–9,99×",5,10],["10× et +",10,Infinity]];
+ groups.forEach(([label,l,h])=>{let n=z.a.filter(v=>v>=l&&v<h).length,p=n/z.a.length*100;let d=document.createElement("div");d.style.margin="9px 0";d.innerHTML=`<div class="signalrow"><span>${label}</span><b>${n} · ${p.toFixed(1)}%</b></div><div class="bar"><i style="width:${p}%"></i></div>`;$("bins").appendChild(d);});
+ $("rounds").innerHTML=rounds.slice(0,20).map((r,i)=>{let gap=i<rounds.length-1&&r.ms!==null&&rounds[i+1].ms!==null?(r.ms-rounds[i+1].ms)/1000:null;return `<tr><td>${timeText(r)}</td><td>${fmt(r.value,2)}×</td><td>${gap!==null&&gap>0?Math.round(gap)+" s":"—"}</td></tr>`;}).join("")||'<tr><td colspan="3">Aucune manche.</td></tr>';
+ $("heroValue").textContent=fmt(z.safe,2)+"×";
+ $("heroInfo").textContent=`Estimation prudente calculée sur ${z.a.length} résultats reçus.`;
+ $("v6A").textContent=fmt(z.safe,2)+"×";$("v6Ainfo").textContent="Quantile récent pondéré, affichage prudent.";
+ $("v6B").textContent=fmt(z.experimental,2)+"×";$("v6Binfo").textContent="Estimation expérimentale, variabilité supérieure.";
+ $("mGeo").textContent=fmt(z.geo)+"×";$("mRms").textContent=fmt(z.rms)+"×";$("mSD").textContent=fmt(z.sd)+"×";$("mCV").textContent=fmt(z.cv*100,1)+"%";
+ $("mQ25").textContent=fmt(z.q25)+"×";$("mQ65").textContent=fmt(z.q65)+"×";$("mInterval").textContent=Number.isFinite(z.intMed)?fmt(z.intMed,1)+" s":"—";$("mConfidence").textContent=z.confidence+"/100";
+ $("mathExplain").textContent=`Analyse de ${z.a.length} manches. Les intervalles sont calculés à partir des horodatages disponibles ; aucune cadence fixe n’est supposée. Indice de stabilité descriptif, pas une probabilité de réussite.`;
+ $("v6state").textContent=lastFetchError?"SOURCE À VÉRIFIER":"MATH ENGINE ACTIF";
+ renderSignals();
 }
-
-/* Affichage des statistiques */
-function render() {
-  const values = rounds.map(round => round.value);
-
-  $("count").textContent = values.length;
-
-  if (!values.length) return;
-
-  const average =
-    values.reduce((sum, value) => sum + value, 0) /
-    values.length;
-
-  $("average").textContent = fmt(average);
-  $("median").textContent = fmt(percentile(values, 0.5));
-  $("latest").textContent = fmt(values[0]);
-  $("math").textContent = "Analyse statistique active.";
-
-  const bins = [
-    values.filter(x => x >= 1 && x < 1.5).length,
-    values.filter(x => x >= 1.5 && x < 2).length,
-    values.filter(x => x >= 2 && x < 5).length,
-    values.filter(x => x >= 5 && x < 10).length,
-    values.filter(x => x >= 10).length
-  ];
-
-  const labels = [
-    "1,00 à 1,49×",
-    "1,50 à 1,99×",
-    "2 à 4,99×",
-    "5 à 9,99×",
-    "10× et plus"
-  ];
-
-  $("distribution").innerHTML = labels.map((label, index) => `
-    <div class="metric">
-      <span>${label}</span>
-      <strong>${bins[index]}</strong>
-    </div>
-  `).join("");
-
-  $("rounds").innerHTML = rounds.slice(0, 20).map(round => `
-    <span class="chip">${fmt(round.value)}</span>
-  `).join("");
-
-  if (values.length >= 10) {
-    const recent = values.slice(0, 30);
-    const cautious = percentile(recent, 0.25);
-    const experimental = percentile(recent, 0.60);
-
-    $("assureValue").textContent =
-      fmt(Math.max(1.10, cautious));
-
-    $("nonValue").textContent =
-      fmt(Math.max(1.20, experimental));
-
-    $("assurance").textContent =
-      "Estimation prudente calculée à partir du quart inférieur des manches récentes. Ce n'est pas une garantie.";
-
-    $("nonassurance").textContent =
-      "Estimation expérimentale issue de la distribution récente. Elle comporte un risque plus élevé.";
-
-    $("timeA").textContent = "Calcul : " + timeNow();
-    $("timeB").textContent = "Calcul : " + timeNow();
-
-    $("assistantStatus").textContent =
-      "Analyse statistique de " + values.length +
-      " manches disponibles.";
-  } else {
-    $("assureValue").textContent = "EN ATTENTE";
-    $("nonValue").textContent = "EN ATTENTE";
-
-    $("assurance").textContent =
-      "Il faut au moins 10 manches historiques pour calculer cette estimation.";
-
-    $("nonassurance").textContent =
-      "Il faut au moins 10 manches historiques pour calculer cette estimation.";
-
-    $("assistantStatus").textContent =
-      "Encore " + (10 - values.length) +
-      " manche(s) nécessaire(s) pour les estimations.";
-  }
+function renderSignals(){
+ let verified=signals.filter(s=>s.actual!==null&&s.actual!==undefined),pending=signals.filter(s=>s.actual===null||s.actual===undefined);
+ let wa=verified.filter(s=>s.actual>=s.a).length,wb=verified.filter(s=>s.actual>=s.b).length;
+ $("verified").textContent=verified.length;$("waiting").textContent=pending.length;$("winsA").textContent=wa;$("winsB").textContent=wb;
+ $("rateInfo").textContent=`Taux prudent : ${verified.length?fmt(wa/verified.length*100,1)+"%":"—"} · expérimental : ${verified.length?fmt(wb/verified.length*100,1)+"%":"—"}`;
+ $("signalHistory").innerHTML=signals.length?signals.slice(0,20).map(s=>`<div class="metric" style="margin:7px 0"><div class="signalrow"><b>Signal #${s.n} · ${s.time}</b><span class="tag ${s.actual===null?"":s.actual>=s.a?"ok":"fail"}">${s.actual===null?"EN ATTENTE": "RÉSULTAT REÇU"}</span></div><div class="small muted">Prudent ${fmt(s.a)}× · Expérimental ${fmt(s.b)}× · Base ${fmt(s.base)}×</div><div class="small">${s.actual===null?"En attente de la prochaine manche réelle.":`Résultat réel : ${fmt(s.actual)}× · prudent ${s.actual>=s.a?"réussi":"non atteint"} · expérimental ${s.actual>=s.b?"réussi":"non atteint"}`}</div></div>`).join(""):"Aucun signal enregistré.";
 }
-
-/* Requête réseau avec diagnostic HTTP */
-async function getJSON(path) {
-  let response;
-
-  try {
-    response = await fetch(WORKER + path, {
-      method: "GET",
-      mode: "cors",
-      cache: "no-store",
-      headers: {
-        "Accept": "application/json"
-      }
-    });
-  } catch (error) {
-    throw new Error(
-      "Échec réseau/navigateur sur " + path +
-      ". Vérifier CORS, réseau ou accès au Worker."
-    );
-  }
-
-  const raw = await response.text();
-
-  let data;
-  try {
-    data = JSON.parse(raw);
-  } catch (error) {
-    throw new Error(
-      path + " : réponse reçue non JSON (HTTP " +
-      response.status + ")."
-    );
-  }
-
-  if (!response.ok) {
-    throw new Error(
-      path + " : HTTP " + response.status +
-      " — " + (data.message || data.message_fr || "Erreur serveur")
-    );
-  }
-
-  if (
-    data.statut === "erreur" ||
-    data.status === "error"
-  ) {
-    throw new Error(
-      path + " : " +
-      (data.message || "Le Worker a signalé une erreur.")
-    );
-  }
-
-  return data;
+function verifyNew(newest){
+ if(!newest)return;
+ for(const s of signals){if(s.actual!==null)continue;if(key({id:s.baseId,ms:s.baseMs,value:s.base})===key(newest))continue;
+   if(s.baseMs!==null&&newest.ms!==null&&newest.ms<=s.baseMs)continue;
+   if(s.baseMs===null&&newest.ms===null&&newest.value===s.base)continue;
+   s.actual=newest.value;s.actualTime=timeText(newest);s.verifiedAt=Date.now();
+ }
+ save();
 }
-
-/* Chargement indépendant de l'historique */
-async function loadHistory() {
-  const data = await getJSON("/history?limit=50");
-  const list = extractRounds(data);
-
-  if (!list.length) {
-    throw new Error(
-      "HISTORY : aucune manche exploitable reçue."
-    );
-  }
-
-  merge(list);
-  lastHistory = Date.now();
-
-  $("historyInfo").textContent =
-    list.length + " manches reçues depuis GameData365.";
-
-  render();
-
-  return list.length;
+function publishSignal(){
+ const z=analyze();if(!z||!rounds.length)return;
+ const base=rounds[0],baseKey=key(base);
+ if(baseKey===lastSignalBase)return;
+ // Do not publish a new signal if the previous one is still waiting.
+ if(signals.some(s=>s.actual===null))return;
+ signals.unshift({n:(signals[0]?.n||0)+1,time:new Date().toLocaleTimeString("fr-FR"),base:base.value,baseId:base.id,baseMs:base.ms,a:z.safe,b:z.experimental,actual:null});
+ lastSignalBase=baseKey;save();renderSignals();
 }
-
-/* Chargement indépendant du LIVE */
-async function loadLive() {
-  const data = await getJSON("/live");
-  const result = extractLive(data);
-
-  if (!result) {
-    throw new Error(
-      "LIVE : aucun dernier multiplicateur exploitable."
-    );
-  }
-
-  merge([result]);
-  lastLiveTime = Date.now();
-
-  $("tracker").textContent = fmt(result.value);
-
-  $("liveInfo").textContent =
-    "Dernière manche : " +
-    (result.time || "heure non fournie");
-
-  $("liveStatus").textContent =
-    "LIVE : dernière donnée reçue à " + timeNow() + ".";
-
-  render();
-
-  return result;
+async function fetchJson(path){
+ const res=await fetch(WORKER+path,{method:"GET",cache:"no-store",headers:{"Accept":"application/json"}});
+ if(!res.ok)throw new Error("HTTP "+res.status+" sur "+path);
+ return await res.json();
 }
-
-/* Les deux tests fonctionnent séparément */
-async function refresh(forceHistory = false) {
-  if (busy) return;
-
-  busy = true;
-  $("start").disabled = true;
-  $("start").textContent = "ACTUALISATION...";
-
-  $("engine").textContent = "CONNEXION...";
-  $("engineInfo").textContent =
-    "Vérification des connexions LIVE et HISTORY.";
-
-  const tasks = [
-    loadLive()
-  ];
-
-  const shouldLoadHistory =
-    forceHistory ||
-    !lastHistory ||
-    Date.now() - lastHistory > 180000;
-
-  if (shouldLoadHistory) {
-    tasks.push(loadHistory());
+async function refreshData(){
+ if(busy)return;busy=true;$("refresh").disabled=true;
+ try{
+  const live=await fetchJson("/live");lastLiveAt=Date.now();
+  const liveRows=getArray(live);
+  let before=rounds.length;
+  if(liveRows.length)mergeRows(liveRows);
+  // Some live responses expose one current item under jeux.
+  if(!liveRows.length){const v=unwrap(live);if(v&&Array.isArray(v.jeux))mergeRows(v.jeux);}
+  if(Date.now()-lastHistoryAt>90000||rounds.length<20){
+   const hist=await fetchJson("/history?limit=200");mergeRows(getArray(hist));lastHistoryAt=Date.now();
   }
-
-  const results = await Promise.allSettled(tasks);
-
-  const liveResult = results[0];
-  const historyResult = shouldLoadHistory ? results[1] : null;
-
-  const errors = [];
-
-  if (liveResult.status === "fulfilled") {
-    $("liveStatus").textContent =
-      "LIVE : connexion réussie.";
-  } else {
-    errors.push(liveResult.reason.message);
-    $("liveStatus").textContent =
-      "LIVE : " + liveResult.reason.message;
-    $("liveStatus").className = "section-note error";
-  }
-
-  if (shouldLoadHistory) {
-    if (historyResult.status === "fulfilled") {
-      $("historyInfo").textContent =
-        historyResult.value +
-        " manches reçues depuis GameData365.";
-    } else {
-      errors.push(historyResult.reason.message);
-      $("historyInfo").textContent =
-        "HISTORY : " + historyResult.reason.message;
-      $("historyInfo").className = "section-note error";
-    }
-  }
-
-  const liveOK = liveResult.status === "fulfilled";
-  const historyOK =
-    !shouldLoadHistory ||
-    historyResult.status === "fulfilled";
-
-  if (liveOK && historyOK) {
-    $("engine").textContent = "MOTEUR ACTIF";
-    $("engine").className = "engine-state";
-    $("engineInfo").textContent =
-      "Données Lucky Jet reçues et analysées.";
-
-    $("connection").textContent =
-      "Connexion réussie · " + timeNow();
-
-    $("assistantStatus").textContent =
-      "Moteur statistique opérationnel.";
-  } else if (liveOK || (historyResult && historyOK)) {
-    $("engine").textContent = "CONNEXION PARTIELLE";
-    $("engine").className = "engine-state warning";
-    $("engineInfo").textContent =
-      "Une connexion fonctionne. L'autre doit être vérifiée.";
-
-    $("connection").textContent =
-      errors.join(" | ");
-  } else {
-    $("engine").textContent = "CONNEXION À VÉRIFIER";
-    $("engine").className = "engine-state error";
-    $("engineInfo").textContent =
-      errors.join(" | ");
-
-    $("connection").textContent =
-      "Aucune des connexions demandées n'a abouti.";
-  }
-
-  $("start").disabled = false;
-  $("start").textContent = "ACTUALISER LES DONNÉES";
-  busy = false;
+  const newest=rounds[0];
+  if(newest&&key(newest)!==lastSeenKey){if(lastSeenKey)verifyNew(newest);lastSeenKey=key(newest);}
+  lastFetchError="";
+  if(rounds.length>=5)publishSignal();
+ }catch(e){lastFetchError="Échec de récupération : "+(e.message||"erreur réseau")+". Vérifie la connexion au Worker.";}
+ finally{busy=false;$("refresh").disabled=false;render();}
 }
-
-/* Démarrage et actualisation automatique */
-$("start").addEventListener("click", () => {
-  refresh(true);
-});
-
-function updateClock() {
-  $("clock").textContent = timeNow();
-}
-
-updateClock();
-setInterval(updateClock, 1000);
-
-/* Premier chargement */
-refresh(true);
-
-/* LIVE toutes les 30 secondes.
-   HISTORY est rechargé toutes les 3 minutes. */
-setInterval(() => {
-  refresh(false);
-}, 30000);
+function show(which){$("home").classList.toggle("hidden",which!=="home");$("v6").classList.toggle("hidden",which!=="v6");}
+$("refresh").addEventListener("click",refreshData);$("refreshV6").addEventListener("click",refreshData);
+$("openV6").addEventListener("click",()=>show("v6"));$("homeBtn").addEventListener("click",()=>show("home"));
+function tick(){ $("clock").textContent=new Date().toLocaleTimeStringDate("fr-FR",{hour12:false,timeZone:"Africa/Abidjan"}); }
+restore();tick();setInterval(tick,1000);render();refreshData();setInterval(refreshData,30000);
 </script>
-
 </body>
 </html>
