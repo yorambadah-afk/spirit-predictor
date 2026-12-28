@@ -1,680 +1,227 @@
-
 <!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071321">
-<title>SPIRIT PREDICTOR</title>
-
+<title>SPIRIT PREDICTOR V6</title>
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#071321;
-  --card:#10243a;
-  --card2:#0b1c2e;
-  --line:#24435e;
-  --green:#35d58a;
-  --blue:#43b9ed;
-  --red:#ff6575;
-  --muted:#9bb2c8;
-  --white:#edf6ff;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  padding:14px;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-}
-main{width:100%;max-width:620px;margin:auto}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin:4px 0 14px;
-}
-.brand{font-size:19px;font-weight:900;letter-spacing:.4px}
-.clock{font-size:13px;color:var(--green);font-weight:700}
-.card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:15px;
-  margin-bottom:12px;
-}
-.card h2{
-  font-size:13px;
-  letter-spacing:.8px;
-  margin:0 0 12px;
-  color:var(--blue);
-}
-.engine-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.engine-title{font-size:16px;font-weight:900}
-.status{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  font-size:11px;
-  color:var(--green);
-  font-weight:800;
-}
-.dot{
-  width:8px;height:8px;border-radius:50%;
-  background:var(--green);
-  display:inline-block;
-}
-.engine-state{
-  font-size:17px;
-  font-weight:900;
-  margin:14px 0 5px;
-}
-.info{font-size:12px;color:var(--muted);line-height:1.5}
-button{
-  width:100%;
-  border:0;
-  border-radius:10px;
-  padding:13px;
-  margin-top:13px;
-  background:var(--green);
-  color:#062017;
-  font-size:13px;
-  font-weight:900;
-  cursor:pointer;
-}
-button:disabled{opacity:.6;cursor:wait}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-}
-.metric{
-  background:var(--card2);
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:11px;
-  min-width:0;
-}
-.metric span{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-bottom:7px;
-}
-.metric strong{font-size:17px;overflow-wrap:anywhere}
-.big-value{
-  font-size:25px;
-  font-weight:900;
-  color:var(--green);
-  margin:8px 0;
-}
-.blue{color:var(--blue)}
-.warning{color:#ffc66d}
-.error{color:var(--red)}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{
-  border:1px solid var(--line);
-  background:var(--card2);
-  border-radius:8px;
-  padding:7px 9px;
-  font-size:12px;
-  font-weight:700;
-}
-.section-note{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.5;
-  margin-top:8px;
-}
-.footer{
-  text-align:center;
-  color:var(--muted);
-  font-size:10px;
-  padding:8px 0 18px;
-}
-@media(max-width:360px){
-  body{padding:10px}
-  .card{padding:12px}
-  .brand{font-size:17px}
-}
+:root{color-scheme:dark;--bg:#071321;--card:#10243a;--card2:#0b1c2e;--line:#24435e;--green:#35d58a;--blue:#43b9ed;--red:#ff6575;--muted:#9bb2c8;--white:#edf6ff}
+*{box-sizing:border-box}body{margin:0;padding:12px;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+main{width:100%;max-width:650px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0 14px}
+.brand{font-size:19px;font-weight:900}.clock{font-size:13px;color:var(--green);font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:11px}
+h2{font-size:13px;letter-spacing:.7px;color:var(--blue);margin:0 0 11px}
+.engine-head,.split{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.engine-title{font-size:16px;font-weight:900}.status{font-size:11px;color:var(--green);font-weight:900}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:5px}
+.state{font-size:17px;font-weight:900;margin:12px 0 5px}.info{font-size:12px;color:var(--muted);line-height:1.5}
+.note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:8px}
+button{width:100%;border:0;border-radius:10px;padding:13px;margin-top:11px;background:var(--green);color:#062017;font-weight:900;cursor:pointer}
+button.secondary{background:#183954;color:var(--white);border:1px solid var(--line)}button:disabled{opacity:.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.metric{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+.metric span{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.metric strong{font-size:16px;overflow-wrap:anywhere}
+.big{font-size:27px;font-weight:900;color:var(--green);margin:8px 0}.blue{color:var(--blue)}.red{color:var(--red)}.amber{color:#ffc66d}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip,.pill{display:inline-block;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card2);font-size:11px;font-weight:800}
+.hidden{display:none!important}.hero{background:linear-gradient(145deg,#123653,#0b1c2e);border:1px solid #286184;border-radius:15px;padding:15px;margin-bottom:11px}
+.hero .big{font-size:30px}.signal{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:11px;margin:8px 0}
+.signal .big{font-size:23px}.good{color:var(--green)}.bad{color:var(--red)}.pending{color:#ffc66d}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding:8px 0 18px}
+@media(max-width:360px){body{padding:9px}.card{padding:11px}.brand{font-size:17px}.hero .big{font-size:25px}}
 </style>
 </head>
+<body><main>
+<header><div class="brand">✈ SPIRIT PREDICTOR</div><div class="clock" id="clock">--:--:--</div></header>
 
-<body>
-<main>
-
-<header>
-  <div class="brand">✈ SPIRIT PREDICTOR</div>
-  <div class="clock" id="clock">--:--:--</div>
-</header>
-
+<div id="home">
 <section class="card">
-  <div class="engine-head">
-    <div class="engine-title">MOTEUR CENTRAL</div>
-    <div class="status"><span class="dot"></span>MOTEUR DISPONIBLE</div>
-  </div>
-  <div class="engine-state" id="engine">INITIALISATION...</div>
-  <div class="info" id="engineInfo">Préparation de la connexion GameData365.</div>
-  <button id="start">ACTUALISER LES DONNÉES</button>
-  <div class="section-note" id="connection">En attente de la première vérification.</div>
+ <div class="engine-head"><div class="engine-title">MOTEUR CENTRAL</div><div class="status"><span class="dot"></span>MOTEUR DISPONIBLE</div></div>
+ <div class="state" id="engine">INITIALISATION...</div><div class="info" id="engineInfo">Connexion à GameData365.</div>
+ <button id="refresh">ACTUALISER LES DONNÉES</button><div class="note" id="connection">En attente.</div>
 </section>
-
-<section class="card">
-  <h2>LIVE TRACKER</h2>
-  <div class="big-value" id="tracker">EN ATTENTE</div>
-  <div class="info" id="liveInfo">Dernier résultat Lucky Jet non encore reçu.</div>
-  <div class="section-note" id="liveStatus">LIVE : en attente de vérification.</div>
+<section class="card"><h2>PLANIFICATEUR INTELLIGENT</h2><div class="big" id="scheduleHome">PROCHAINE ANALYSE --:--:03</div><div class="info" id="scheduleHomeInfo">Le moteur prépare la prochaine estimation une minute à l’avance.</div></section>
+<section class="card"><h2>LIVE TRACKER</h2><div class="big" id="tracker">EN ATTENTE</div><div class="info" id="liveInfo">Aucun résultat reçu.</div><div class="note" id="liveStatus">LIVE en attente.</div></section>
+<section class="card"><h2>MATH ENGINE — ANALYSE MULTI-MÉTHODES</h2>
+ <div class="grid">
+  <div class="metric"><span>Manches analysées</span><strong id="count">0</strong></div>
+  <div class="metric"><span>Moyenne arithmétique</span><strong id="avg">--</strong></div>
+  <div class="metric"><span>Médiane</span><strong id="med">--</strong></div>
+  <div class="metric"><span>Moyenne géométrique</span><strong id="geo">--</strong></div>
+  <div class="metric"><span>Moyenne quadratique (Pythagore)</span><strong id="rms">--</strong></div>
+  <div class="metric"><span>Écart-type</span><strong id="sd">--</strong></div>
+  <div class="metric"><span>Dernière manche</span><strong id="last">--</strong></div>
+ </div><div class="note" id="mathStatus">En attente de données.</div>
 </section>
+<section class="card"><h2>ASSURANCE — ESTIMATION PRUDENTE</h2><div class="big" id="assure">EN ATTENTE</div><div class="info" id="assureInfo">Analyse insuffisante.</div></section>
+<section class="card"><h2>NON-ASSURANCE — ESTIMATION EXPÉRIMENTALE</h2><div class="big blue" id="non">EN ATTENTE</div><div class="info" id="nonInfo">Analyse insuffisante.</div></section>
+<section class="card"><h2>DISTRIBUTION DES RÉSULTATS</h2><div class="grid" id="bins"></div></section>
+<section class="card"><h2>HISTORIQUE DES MANCHES</h2><div class="chips" id="rounds"><span class="chip">En attente</span></div><div class="note" id="historyInfo">Historique non chargé.</div></section>
+<section class="card"><h2>ASSISTANT IA MATHÉMATIQUE</h2><div class="info" id="assistant">En attente des analyses.</div><div class="note">Le moteur combine statistiques descriptives, moyenne quadratique dite pythagoricienne, moyenne géométrique, rapports, dispersion, quantiles et pondération pyramidale. Ces méthodes décrivent les données : elles ne peuvent pas supprimer le hasard ni garantir le prochain multiplicateur.</div></section>
+<section class="card"><h2>V6 PRÉDICTEUR</h2><div class="info">Ouvre le module V6 : signaux fondés sur les données reçues, validation sur les manches suivantes et bilan des seuils atteints.</div><button id="openV6">✈ OUVRIR V6 PRÉDICTEUR</button></section>
+</div>
 
-<section class="card">
-  <h2>MATH ENGINE</h2>
-  <div class="grid">
-    <div class="metric">
-      <span>Manches analysées</span>
-      <strong id="count">0</strong>
-    </div>
-    <div class="metric">
-      <span>Moyenne</span>
-      <strong id="average">--</strong>
-    </div>
-    <div class="metric">
-      <span>Médiane</span>
-      <strong id="median">--</strong>
-    </div>
-    <div class="metric">
-      <span>Dernière manche connue</span>
-      <strong id="latest">--</strong>
-    </div>
-  </div>
-  <div class="section-note" id="math">En attente de l'historique.</div>
+<div id="v6" class="hidden">
+<section class="card"><div class="engine-head"><div class="engine-title">V6 PRÉDICTEUR</div><span class="pill" id="v6state">EN ATTENTE</span></div><button class="secondary" id="homeBtn">← RETOUR HOME</button></section>
+<section class="hero"><div class="status">MOTEUR MATHÉMATIQUE V6</div><div class="big"><span>✈ </span><span id="heroValue">EN ATTENTE</span></div><div class="info" id="heroInfo">Le moteur attend au moins 20 manches valides.</div><div class="note" id="methodSummary">Analyse multi-méthodes en attente.</div></section>
+<section class="card"><h2>PLANIFICATEUR INTELLIGENT — CYCLE MINUTE PAR MINUTE</h2><div class="grid"><div class="metric"><span>Prochaine analyse</span><strong id="nextAnalysis">--:--:03</strong></div><div class="metric"><span>Heure cible du signal</span><strong id="targetTime">--:--:03</strong></div><div class="metric"><span>Compte à rebours</span><strong id="countdown">--</strong></div><div class="metric"><span>État du cycle</span><strong id="cycleState">INITIALISATION</strong></div></div><div class="note" id="cycleInfo">À chaque minute à :03, le moteur analyse les données disponibles et prépare un signal pour la minute suivante à :03.</div></section>
+<section class="card"><h2>PRODUCTION DES DEUX ESTIMATIONS</h2>
+ <div class="signal"><div class="split"><strong class="good">ASSURANCE — PRUDENTE</strong><span class="pill">A</span></div><div class="big good" id="v6A">--</div><div class="info" id="v6Ainfo">Estimation statistique basse, non garantie.</div></div>
+ <div class="signal"><div class="split"><strong class="blue">NON-ASSURANCE — EXPÉRIMENTALE</strong><span class="pill">B</span></div><div class="big blue" id="v6B">--</div><div class="info" id="v6Binfo">Estimation plus ambitieuse, non garantie.</div></div>
 </section>
-
-<section class="card">
-  <h2>ASSURANCE — ESTIMATION PRUDENTE</h2>
-  <div class="big-value" id="assureValue">EN ATTENTE</div>
-  <div class="info" id="assurance">
-    En attente d'un nombre suffisant de manches historiques.
-  </div>
-  <div class="section-note" id="timeA">Aucun calcul effectué.</div>
-</section>
-
-<section class="card">
-  <h2>NON-ASSURANCE — ESTIMATION EXPÉRIMENTALE</h2>
-  <div class="big-value blue" id="nonValue">EN ATTENTE</div>
-  <div class="info" id="nonassurance">
-    En attente d'un nombre suffisant de manches historiques.
-  </div>
-  <div class="section-note" id="timeB">Aucun calcul effectué.</div>
-</section>
-
-<section class="card">
-  <h2>DISTRIBUTION DES RÉSULTATS</h2>
-  <div class="grid" id="distribution">
-    <div class="metric"><span>1,00 à 1,49×</span><strong>--</strong></div>
-    <div class="metric"><span>1,50 à 1,99×</span><strong>--</strong></div>
-    <div class="metric"><span>2 à 4,99×</span><strong>--</strong></div>
-    <div class="metric"><span>5 à 9,99×</span><strong>--</strong></div>
-    <div class="metric"><span>10× et plus</span><strong>--</strong></div>
-  </div>
-</section>
-
-<section class="card">
-  <h2>HISTORIQUE DES MANCHES</h2>
-  <div class="chips" id="rounds">
-    <span class="chip">En attente des résultats</span>
-  </div>
-  <div class="section-note" id="historyInfo">Historique non encore chargé.</div>
-</section>
-
-<section class="card">
-  <h2>ASSISTANT IA</h2>
-  <div class="info" id="assistantStatus">
-    En attente des données pour effectuer l'analyse statistique.
-  </div>
-  <div class="section-note">
-    Les estimations sont expérimentales. Les résultats Lucky Jet sont aléatoires :
-    aucune cote ni aucun gain ne peut être garanti.
-  </div>
-</section>
-
-<div class="footer">SPIRIT PREDICTOR · Analyse statistique expérimentale</div>
+<section class="card"><h2>ANALYSE MATHÉMATIQUE DÉTAILLÉE</h2><div class="grid">
+ <div class="metric"><span>Géométrique</span><strong id="mGeo">--</strong></div><div class="metric"><span>Quadratique Pythagore</span><strong id="mRms">--</strong></div><div class="metric"><span>Rapport moyen</span><strong id="mRatio">--</strong></div>
+ <div class="metric"><span>Dispersion (CV)</span><strong id="mCV">--</strong></div><div class="metric"><span>Pyramide pondérée</span><strong id="mPyr">--</strong></div>
+ <div class="metric"><span>Quantile prudent Q25</span><strong id="mQ25">--</strong></div><div class="metric"><span>Quantile dynamique Q65</span><strong id="mQ65">--</strong></div><div class="metric"><span>Indice de qualité statistique</span><strong id="mConfidence">--</strong></div>
+ </div><div class="note" id="mathExplain">Chaque indicateur est calculé à partir des multiplicateurs historiques valides. L’indice mesure la stabilité des données, pas la probabilité de gagner.</div></section>
+<section class="card"><h2>SUIVI DU SIGNAL EN COURS</h2><div class="grid">
+ <div class="metric"><span>Signal</span><strong id="sigNum">--</strong></div><div class="metric"><span>État</span><strong class="pending" id="sigState">EN ATTENTE</strong></div>
+ <div class="metric"><span>Manche de référence</span><strong id="sigBase">--</strong></div><div class="metric"><span>Résultat de validation</span><strong id="sigActual">--</strong></div>
+ </div><div class="note" id="sigDetail">Le prochain résultat distinct validera le signal.</div></section>
+<section class="card"><h2>BILAN DES SIGNAUX VÉRIFIÉS</h2><div class="grid">
+ <div class="metric"><span>Signaux vérifiés</span><strong id="verified">0</strong></div><div class="metric"><span>En attente</span><strong id="waiting">0</strong></div>
+ <div class="metric"><span>Réussites A</span><strong id="winsA">0</strong></div><div class="metric"><span>Réussites B</span><strong id="winsB">0</strong></div>
+ <div class="metric"><span>Taux A</span><strong id="rateA">--</strong></div><div class="metric"><span>Taux B</span><strong id="rateB">--</strong></div>
+ </div><div class="note">Réussite = résultat réel supérieur ou égal au seuil annoncé. Le taux est descriptif et ne prédit pas les prochains résultats.</div></section>
+<section class="card"><h2>HISTORIQUE DES SIGNAUX</h2><div id="signalHistory" class="info">Aucun signal vérifié.</div></section>
+</div>
+<div class="footer">SPIRIT PREDICTOR · V6 · Analyse expérimentale</div>
 </main>
 
 <script>
 "use strict";
-
-/* Adresse du Worker Cloudflare déjà configuré */
-const WORKER =
-  "https://spirit-predictor-heart-b531.yorambadah.workers.dev";
-
-const $ = id => document.getElementById(id);
-
-let rounds = [];
-let busy = false;
-let lastHistory = 0;
-let lastLiveTime = 0;
-
-const number = value => {
-  if (typeof value === "number") return value;
-  if (typeof value === "string") {
-    return Number(value.replace(",", "."));
-  }
-  return NaN;
-};
-
-function timeNow() {
-  return new Date().toLocaleTimeString("fr-FR", {
-    hour12: false
-  });
+const WORKER="https://spirit-predictor-heart-b531.yorambadah.workers.dev";
+const $=id=>document.getElementById(id);
+const STORE="spirit_predictor_v6_ledger_v2";
+let rounds=[],busy=false,lastHistory=0,lastLiveKey=null,signals=[],active=null,seq=0,planned=null,lastCycleKey="",lastPublishedKey="";
+const num=v=>typeof v==="number"?v:typeof v==="string"?Number(v.replace(",",".")):NaN;
+const now=()=>new Date().toLocaleTimeString("fr-FR",{hour12:false});
+const fmt=v=>Number.isFinite(v)?(v>=1e7?v.toExponential(2).replace(".",","):v.toFixed(2).replace(".",","))+"×":"--";
+const keyOf=r=>r.id!==""&&r.id!=null?"id:"+String(r.id):"time:"+String(r.time||"")+"|"+r.value;
+function quantile(a,p){if(!a.length)return NaN;let s=[...a].sort((x,y)=>x-y);return s[Math.floor((s.length-1)*p)]}
+function geometric(a){if(!a.length)return NaN;return Math.exp(a.reduce((s,x)=>s+Math.log(x),0)/a.length)}
+function mean(a){return a.reduce((s,x)=>s+x,0)/a.length}
+function std(a){if(a.length<2)return 0;let m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))}
+function rms(a){return a.length?Math.sqrt(a.reduce((s,x)=>s+x*x,0)/a.length):NaN}
+function unwrap(data){return data?.donnees||data?.data||data;}
+function normalizeRound(r){
+ if(!r||typeof r!=="object")return null;
+ const value=num(r.multiplier??r.multiplicateur??r.coefficient??r.result??r.cote??r.value);
+ if(!Number.isFinite(value)||value<1)return null;
+ return {id:r.round_id??r.roundId??r.id??r.game_id??"",value,time:r.timestamp??r.created_at??r.createdAt??r.time??r.date??""};
 }
-
-function fmt(value) {
-  return Number(value).toFixed(2).replace(".", ",") + "×";
+function extractRounds(data){
+ const root=unwrap(data);let list=root?.rounds||root?.history||root?.results||root?.items||root?.data?.rounds||root?.jeux?.[0]?.rounds||root?.jeux?.[0]?.history||[];
+ if(!Array.isArray(list)&&Array.isArray(root?.jeux))list=root.jeux;
+ if(!Array.isArray(list)&&Array.isArray(root))list=root;
+ if(!Array.isArray(list))list=[];
+ return list.map(normalizeRound).filter(Boolean);
 }
-
-function percentile(values, p) {
-  const sorted = [...values].sort((a, b) => a - b);
-  if (!sorted.length) return 0;
-  return sorted[Math.floor((sorted.length - 1) * p)];
+function extractLive(data){
+ const root=unwrap(data);let r=root?.latest||root?.last_result||root?.lastRound||root?.current||root?.result;
+ const games=root?.games||root?.jeux||[];
+ if(!r&&Array.isArray(games)&&games.length){const g=games[0];r=g?.latest||g?.last_result||g?.lastRound||g?.current||g;}
+ if(!r&&root?.round_id)r=root;
+ return normalizeRound(r);
 }
-
-/* Lecture des données historiques GameData365 */
-function extractRounds(data) {
-  const root = data?.donnees || data?.data || data;
-
-  let list =
-    root?.rounds ||
-    root?.history ||
-    root?.results ||
-    root?.jeux?.[0]?.rounds ||
-    [];
-
-  if (!Array.isArray(list)) list = [];
-
-  return list.map(round => ({
-    id:
-      round.round_id ||
-      round.id ||
-      round.roundId ||
-      "",
-    value: number(
-      round.multiplier ??
-      round.multiplicateur ??
-      round.coefficient ??
-      round.result
-    ),
-    time:
-      round.timestamp ||
-      round.created_at ||
-      round.time ||
-      ""
-  })).filter(round =>
-    Number.isFinite(round.value) && round.value >= 1
-  );
+function merge(list){
+ const map=new Map();[...rounds,...list].forEach(r=>map.set(keyOf(r),r));
+ rounds=[...map.values()].sort((a,b)=>(Date.parse(b.time)||0)-(Date.parse(a.time)||0)).slice(0,300);
 }
-
-/* Lecture du dernier résultat LIVE */
-function extractLive(data) {
-  const root = data?.donnees || data?.data || data;
-
-  let latest = root?.latest;
-
-  const games = root?.games || root?.jeux || [];
-
-  if (!latest && Array.isArray(games) && games.length) {
-    latest = games[0]?.latest;
-  }
-
-  if (!latest && root?.round_id) {
-    latest = root;
-  }
-
-  if (!latest) return null;
-
-  const value = number(
-    latest.multiplier ??
-    latest.multiplicateur ??
-    latest.coefficient ??
-    latest.result
-  );
-
-  if (!Number.isFinite(value) || value < 1) return null;
-
-  return {
-    id: latest.round_id || latest.id || "",
-    value,
-    time: latest.timestamp || latest.created_at || ""
-  };
+function weightedPyramid(a){
+ const recent=a.slice(0,Math.min(30,a.length));
+ let total=0,weights=0;
+ recent.forEach((v,i)=>{let w=recent.length-i;total+=v*w;weights+=w});
+ return weights?total/weights:NaN;
 }
-
-/* Fusion des résultats sans doublons */
-function merge(list) {
-  const map = new Map();
-
-  [...rounds, ...list].forEach(round => {
-    const key =
-      round.id ||
-      (round.time + "_" + round.value);
-
-    if (key) map.set(key, round);
-  });
-
-  rounds = [...map.values()]
-    .sort((a, b) => {
-      const ta = Date.parse(a.time) || 0;
-      const tb = Date.parse(b.time) || 0;
-      return tb - ta;
-    })
-    .slice(0, 300);
+function analyze(){
+ const a=rounds.slice(0,50).map(r=>r.value);
+ if(a.length<30)return null;
+ const recent=a.slice(0,50),m=mean(recent),s=std(recent),g=geometric(recent),r=rms(recent);
+ const ratios=[];for(let i=0;i<recent.length-1;i++){const lo=Math.max(1.01,recent[i+1]);ratios.push(recent[i]/lo)}
+ const ratio=ratios.length?geometric(ratios):1;
+ const pyramid=weightedPyramid(recent);
+ const q20=quantile(recent,.20),q25=quantile(recent,.25),q60=quantile(recent,.60),q65=quantile(recent,.65),q80=quantile(recent,.80);
+ const cv=m>0?s/m:0;
+ const trendFactor=Math.max(.90,Math.min(1.10,Math.sqrt(Math.max(.01,ratio))));
+ // Seuils calculés uniquement dans la zone observée, sans extrapolation artificielle.
+ const cautious=Math.max(1.01,Math.min(q25*.70+g*.30,q60));
+ const adventurous=Math.max(cautious,Math.min(q80*.50+q65*.25+pyramid*.25*trendFactor,Math.max(q65,q80)));
+ // Indice descriptif de stabilité : taille de l'échantillon et dispersion, pas une chance de gain.
+ const confidence=Math.max(0,Math.min(100,40+Math.min(recent.length,50)*.8-Math.max(0,cv-1)*18));
+ const eligible=recent.length>=30&&cv<=2.5;
+ return {n:a.length,m,g,r,s,cv,ratio,pyramid,q20,q25,q60,q65,q80,cautious,adventurous,confidence,eligible};
 }
-
-/* Affichage des statistiques */
-function render() {
-  const values = rounds.map(round => round.value);
-
-  $("count").textContent = values.length;
-
-  if (!values.length) return;
-
-  const average =
-    values.reduce((sum, value) => sum + value, 0) /
-    values.length;
-
-  $("average").textContent = fmt(average);
-  $("median").textContent = fmt(percentile(values, 0.5));
-  $("latest").textContent = fmt(values[0]);
-  $("math").textContent = "Analyse statistique active.";
-
-  const bins = [
-    values.filter(x => x >= 1 && x < 1.5).length,
-    values.filter(x => x >= 1.5 && x < 2).length,
-    values.filter(x => x >= 2 && x < 5).length,
-    values.filter(x => x >= 5 && x < 10).length,
-    values.filter(x => x >= 10).length
-  ];
-
-  const labels = [
-    "1,00 à 1,49×",
-    "1,50 à 1,99×",
-    "2 à 4,99×",
-    "5 à 9,99×",
-    "10× et plus"
-  ];
-
-  $("distribution").innerHTML = labels.map((label, index) => `
-    <div class="metric">
-      <span>${label}</span>
-      <strong>${bins[index]}</strong>
-    </div>
-  `).join("");
-
-  $("rounds").innerHTML = rounds.slice(0, 20).map(round => `
-    <span class="chip">${fmt(round.value)}</span>
-  `).join("");
-
-  if (values.length >= 10) {
-    const recent = values.slice(0, 30);
-    const cautious = percentile(recent, 0.25);
-    const experimental = percentile(recent, 0.60);
-
-    $("assureValue").textContent =
-      fmt(Math.max(1.10, cautious));
-
-    $("nonValue").textContent =
-      fmt(Math.max(1.20, experimental));
-
-    $("assurance").textContent =
-      "Estimation prudente calculée à partir du quart inférieur des manches récentes. Ce n'est pas une garantie.";
-
-    $("nonassurance").textContent =
-      "Estimation expérimentale issue de la distribution récente. Elle comporte un risque plus élevé.";
-
-    $("timeA").textContent = "Calcul : " + timeNow();
-    $("timeB").textContent = "Calcul : " + timeNow();
-
-    $("assistantStatus").textContent =
-      "Analyse statistique de " + values.length +
-      " manches disponibles.";
-  } else {
-    $("assureValue").textContent = "EN ATTENTE";
-    $("nonValue").textContent = "EN ATTENTE";
-
-    $("assurance").textContent =
-      "Il faut au moins 10 manches historiques pour calculer cette estimation.";
-
-    $("nonassurance").textContent =
-      "Il faut au moins 10 manches historiques pour calculer cette estimation.";
-
-    $("assistantStatus").textContent =
-      "Encore " + (10 - values.length) +
-      " manche(s) nécessaire(s) pour les estimations.";
-  }
+function save(){try{localStorage.setItem(STORE,JSON.stringify({signals,active,seq}))}catch(e){}}
+function restore(){try{let x=JSON.parse(localStorage.getItem(STORE)||"{}");signals=Array.isArray(x.signals)?x.signals:[];active=x.active||null;seq=Number(x.seq)||signals.length}catch(e){}}
+function nextMinute03(from){
+ const d=new Date(from);d.setSeconds(3,0);if(d.getTime()<=from)d.setMinutes(d.getMinutes()+1);return d;
 }
-
-/* Requête réseau avec diagnostic HTTP */
-async function getJSON(path) {
-  let response;
-
-  try {
-    response = await fetch(WORKER + path, {
-      method: "GET",
-      mode: "cors",
-      cache: "no-store",
-      headers: {
-        "Accept": "application/json"
-      }
-    });
-  } catch (error) {
-    throw new Error(
-      "Échec réseau/navigateur sur " + path +
-      ". Vérifier CORS, réseau ou accès au Worker."
-    );
-  }
-
-  const raw = await response.text();
-
-  let data;
-  try {
-    data = JSON.parse(raw);
-  } catch (error) {
-    throw new Error(
-      path + " : réponse reçue non JSON (HTTP " +
-      response.status + ")."
-    );
-  }
-
-  if (!response.ok) {
-    throw new Error(
-      path + " : HTTP " + response.status +
-      " — " + (data.message || data.message_fr || "Erreur serveur")
-    );
-  }
-
-  if (
-    data.statut === "erreur" ||
-    data.status === "error"
-  ) {
-    throw new Error(
-      path + " : " +
-      (data.message || "Le Worker a signalé une erreur.")
-    );
-  }
-
-  return data;
+function timeLabel(value){return new Date(value).toLocaleTimeString("fr-FR",{hour12:false});}
+function prepareCycle(startTime){
+ const z=analyze(),base=rounds[0];
+ const target=new Date(startTime);target.setMinutes(target.getMinutes()+1);target.setSeconds(3,0);
+ if(active){planned=null;$("cycleState").textContent="SIGNAL EN ATTENTE";$("cycleInfo").textContent="Le signal précédent attend encore une nouvelle manche réelle. Le moteur ne le remplace pas.";return;}
+ if(!z||!z.eligible||!base){planned=null;$("cycleState").textContent="DONNÉES INSUFFISANTES";$("cycleInfo").textContent="Analyse effectuée, mais le filtre de confiance bloque la publication.";return;}
+ planned={baseKey:keyOf(base),baseValue:base.value,preparedAt:startTime,targetTime:target.toISOString(),A:z.cautious,B:z.adventurous,confidence:z.confidence,number:seq+1};
+ $("cycleState").textContent="ANALYSE TERMINÉE";$("cycleInfo").textContent="Calcul prêt à "+timeLabel(startTime)+". Publication prévue à "+timeLabel(target.getTime())+" pour la prochaine manche distincte observée.";
+ renderV6();
 }
-
-/* Chargement indépendant de l'historique */
-async function loadHistory() {
-  const data = await getJSON("/history?limit=50");
-  const list = extractRounds(data);
-
-  if (!list.length) {
-    throw new Error(
-      "HISTORY : aucune manche exploitable reçue."
-    );
-  }
-
-  merge(list);
-  lastHistory = Date.now();
-
-  $("historyInfo").textContent =
-    list.length + " manches reçues depuis GameData365.";
-
-  render();
-
-  return list.length;
+function publishPlanned(nowTime){
+ if(!planned||active)return;
+ const base=rounds[0];if(!base){$("cycleState").textContent="EN ATTENTE DES DONNÉES";return;}
+ const k=keyOf(base);if(k===lastPublishedKey){$("cycleState").textContent="ATTENTE D'UNE NOUVELLE BASE";return;}
+ seq++;active={number:seq,baseKey:k,baseValue:base.value,baseTime:base.time||"",createdAt:new Date(nowTime).toISOString(),targetTime:planned.targetTime,preparedAt:planned.preparedAt,A:planned.A,B:planned.B,confidence:planned.confidence,status:"pending"};
+ lastPublishedKey=k;planned=null;save();$("cycleState").textContent="SIGNAL PUBLIÉ";$("cycleInfo").textContent="Signal publié à "+timeLabel(nowTime)+". Il sera vérifié sur la prochaine manche réelle distincte reçue.";renderV6();
 }
-
-/* Chargement indépendant du LIVE */
-async function loadLive() {
-  const data = await getJSON("/live");
-  const result = extractLive(data);
-
-  if (!result) {
-    throw new Error(
-      "LIVE : aucun dernier multiplicateur exploitable."
-    );
-  }
-
-  merge([result]);
-  lastLiveTime = Date.now();
-
-  $("tracker").textContent = fmt(result.value);
-
-  $("liveInfo").textContent =
-    "Dernière manche : " +
-    (result.time || "heure non fournie");
-
-  $("liveStatus").textContent =
-    "LIVE : dernière donnée reçue à " + timeNow() + ".";
-
-  render();
-
-  return result;
+function verifyWith(round){
+ if(!round||!active)return;const k=keyOf(round);if(k===active.baseKey)return;
+ active.actual=round.value;active.resultTime=round.time||new Date().toISOString();active.hitA=round.value>=active.A;active.hitB=round.value>=active.B;active.status="checked";
+ signals.unshift(active);signals=signals.slice(0,150);active=null;save();renderV6();
 }
-
-/* Les deux tests fonctionnent séparément */
-async function refresh(forceHistory = false) {
-  if (busy) return;
-
-  busy = true;
-  $("start").disabled = true;
-  $("start").textContent = "ACTUALISATION...";
-
-  $("engine").textContent = "CONNEXION...";
-  $("engineInfo").textContent =
-    "Vérification des connexions LIVE et HISTORY.";
-
-  const tasks = [
-    loadLive()
-  ];
-
-  const shouldLoadHistory =
-    forceHistory ||
-    !lastHistory ||
-    Date.now() - lastHistory > 180000;
-
-  if (shouldLoadHistory) {
-    tasks.push(loadHistory());
-  }
-
-  const results = await Promise.allSettled(tasks);
-
-  const liveResult = results[0];
-  const historyResult = shouldLoadHistory ? results[1] : null;
-
-  const errors = [];
-
-  if (liveResult.status === "fulfilled") {
-    $("liveStatus").textContent =
-      "LIVE : connexion réussie.";
-  } else {
-    errors.push(liveResult.reason.message);
-    $("liveStatus").textContent =
-      "LIVE : " + liveResult.reason.message;
-    $("liveStatus").className = "section-note error";
-  }
-
-  if (shouldLoadHistory) {
-    if (historyResult.status === "fulfilled") {
-      $("historyInfo").textContent =
-        historyResult.value +
-        " manches reçues depuis GameData365.";
-    } else {
-      errors.push(historyResult.reason.message);
-      $("historyInfo").textContent =
-        "HISTORY : " + historyResult.reason.message;
-      $("historyInfo").className = "section-note error";
-    }
-  }
-
-  const liveOK = liveResult.status === "fulfilled";
-  const historyOK =
-    !shouldLoadHistory ||
-    historyResult.status === "fulfilled";
-
-  if (liveOK && historyOK) {
-    $("engine").textContent = "MOTEUR ACTIF";
-    $("engine").className = "engine-state";
-    $("engineInfo").textContent =
-      "Données Lucky Jet reçues et analysées.";
-
-    $("connection").textContent =
-      "Connexion réussie · " + timeNow();
-
-    $("assistantStatus").textContent =
-      "Moteur statistique opérationnel.";
-  } else if (liveOK || (historyResult && historyOK)) {
-    $("engine").textContent = "CONNEXION PARTIELLE";
-    $("engine").className = "engine-state warning";
-    $("engineInfo").textContent =
-      "Une connexion fonctionne. L'autre doit être vérifiée.";
-
-    $("connection").textContent =
-      errors.join(" | ");
-  } else {
-    $("engine").textContent = "CONNEXION À VÉRIFIER";
-    $("engine").className = "engine-state error";
-    $("engineInfo").textContent =
-      errors.join(" | ");
-
-    $("connection").textContent =
-      "Aucune des connexions demandées n'a abouti.";
-  }
-
-  $("start").disabled = false;
-  $("start").textContent = "ACTUALISER LES DONNÉES";
-  busy = false;
+function schedulerTick(){
+ const t=Date.now(),next=nextMinute03(t),remaining=Math.max(0,next.getTime()-t);
+ const nextText=timeLabel(next.getTime());
+ if($("nextAnalysis"))$("nextAnalysis").textContent=nextText;
+ if($("scheduleHome"))$("scheduleHome").textContent="PROCHAINE ANALYSE "+nextText;
+ if(planned){
+  const target=Date.parse(planned.targetTime),left=Math.max(0,target-t);
+  if($("targetTime"))$("targetTime").textContent=timeLabel(target);
+  if($("countdown"))$("countdown").textContent=left>0?Math.ceil(left/1000)+" s":"PUBLICATION";
+  if($("scheduleHomeInfo"))$("scheduleHomeInfo").textContent="Estimation calculée. Publication cible : "+timeLabel(target)+".";
+  if(t>=target)publishPlanned(t);
+ }else{
+  if($("targetTime"))$("targetTime").textContent="--:--:03";
+  if($("countdown"))$("countdown").textContent=Math.ceil(remaining/1000)+" s";
+  if($("scheduleHomeInfo"))$("scheduleHomeInfo").textContent=active?"Un signal est en attente de validation réelle.":"Le moteur prépare la prochaine estimation une minute à l’avance.";
+ }
+ const d=new Date(t),cycleKey=d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()+"-"+d.getHours()+"-"+d.getMinutes();
+ if(d.getSeconds()===3&&lastCycleKey!==cycleKey){lastCycleKey=cycleKey;prepareCycle(t);}
 }
-
-/* Démarrage et actualisation automatique */
-$("start").addEventListener("click", () => {
-  refresh(true);
-});
-
-function updateClock() {
-  $("clock").textContent = timeNow();
+function renderHome(){
+ let a=rounds.map(r=>r.value);$("count").textContent=a.length;
+ if(!a.length)return;
+ let m=mean(a),g=geometric(a);
+ $("avg").textContent=fmt(m);$("med").textContent=fmt(quantile(a,.5));$("geo").textContent=fmt(g);$("rms").textContent=fmt(rms(a));$("sd").textContent=fmt(std(a));$("last").textContent=fmt(a[0]);
+ const labels=["1,00–1,49×","1,50–1,99×","2–4,99×","5–9,99×","10× et +"];
+ const bins=[a.filter(x=>x<1.5).length,a.filter(x=>x>=1.5&&x<2).length,a.filter(x=>x>=2&&x<5).length,a.filter(x=>x>=5&&x<10).length,a.filter(x=>x>=10).length];
+ $("bins").innerHTML=labels.map((l,i)=>`<div class="metric"><span>${l}</span><strong>${bins[i]}</strong></div>`).join("");
+ $("rounds").innerHTML=rounds.slice(0,20).map(r=>`<span class="chip">${fmt(r.value)}</span>`).join("");
+ const z=analyze();
+ if(z){
+  $("assure").textContent=fmt(z.cautious);$("non").textContent=fmt(z.adventurous);
+  $("assureInfo").textContent="Quantile prudent combiné à la moyenne géométrique et à la dispersion.";
+  $("nonInfo").textContent="Quantiles supérieurs et moyenne pyramidale pondérée, ajustés par le rapport géométrique.";
+  $("mathStatus").textContent="Calculs déterministes terminés sur "+z.n+" manches récentes.";
+  $("assistant").textContent="Analyse terminée : moyenne "+fmt(z.m)+", géométrique "+fmt(z.g)+", dispersion "+(z.cv*100).toFixed(1).replace(".",",")+" %. Le moteur transmet les estimations statistiques à la V6.";
+  renderV6();
+ }else{
+  $("assure").textContent="EN ATTENTE";$("non").textContent="EN ATTENTE";
+  $("mathStatus").textContent="Il faut au moins 30 manches valides pour lancer le calcul V6.";
+  $("assistant").textContent="Historique insuffisant : le moteur attend 30 manches valides.";
+ }
 }
-
-updateClock();
-setInterval(updateClock, 1000);
-
-/* Premier chargement */
-refresh(true);
-
-/* LIVE toutes les 30 secondes.
-   HISTORY est rechargé toutes les 3 minutes. */
-setInterval(() => {
-  refresh(false);
-}, 30000);
-</script>
-
-</body>
-</html>
+function renderV6(){
+ const z=analyze();
+ if(z){
+  $("heroValue").textContent=fmt(z.ca
