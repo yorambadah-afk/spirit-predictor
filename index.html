@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fr">
 <head>
@@ -9,7 +8,39 @@
 <style>
 :root{color-scheme:dark;--bg:#071321;--panel:#101f31;--panel2:#14263a;--line:#263b51;--text:#edf5ff;--muted:#91a5ba;--green:#31d18a;--red:#ff6677;--blue:#62b5ff;--amber:#f4c66b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#17334d 0,#071321 48%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh}
-main{width:min(100%,760px);margin:auto;padding:16px 13px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 15px}.brand{font-weight:900;letter-spacing:.5px;font-size:18px}.clock{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}.card{background:linear-gradient(145deg,#12253a,#0d1b2b);border:1px solid var(--line);border-radius:17px;padding:15px;margin:11px 0;box-shadow:0 8px 28px #0002}.hero{text-align:center;padding:20px 15px}.eyebrow{font-size:11px;letter-spacing:1.2px;color:var(--muted);font-weight:800}.status{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:12px;font-weight:800}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #31d18a}.big{font-size:34px;font-weight:900;letter-spacing:-1px;margin:7px 0}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#0a1928;border:1px solid #20364b;border-radius:13px;padding:12px;min-width:0}.metric b{display:block;font-size:20px;margin-top:4px;font-variant-numeric:tabular-nums}.metric span{font-size:10px;color:var(--muted);letter-spacing:.7px;font-weight:800}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.sectionhead h2{font-size:14px;margin:0}.pill{font-size:10px;border:1px solid var(--line);border-radius:99px;padding:5px 8px;color:var(--muted)}button{border:0;border-radius:12px;background:#1e83c9;color:white;font-weight:800;padding:12px 15px;font-size:13px;cursor:pointer}button.secondary{background:#20354a;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.55}.actions{display:flex;gap:8px;flex-wrap:wrap}.estimate{border-radius:14px;padding:13px;background:#0b1a29;border:1px solid var(--line)}.estimate strong{font-size:25px;display:block;margin:5px 0}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.hidden{display:none!important}.bar{height:7px;background:#20364b;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--green);width:0}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #20364b;white-space:nowrap}th{color:var(--muted);font-size:10px;letter-spacing:.5px}.nav{display:flex;gap:8px}.nav button{flex:1}.notice{border-left:3px solid var(--amber);padding:9px 11px;background:#1d2430;border-radius:8px;color:#c8d3df}.foot{text-align:center;color:var(--muted);font-size:10px;margin:18px 0}.signalrow{display:flex;justify-content:space-between;gap:8px;align-items:center}.signalrow b{font-size:13px}.tag{font-size:10px;padding:4px 7px;border-radius:7px;background:#20364b}.tag.ok{color:var(--green)}.tag.fail{color:var(--red)}@media(min-width:600px){main{padding-top:24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero .big{font-size:42px}}
+main{width:min(100%,760px);margin:auto;padding:16px 13px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 15px}.brand{font-weight:900;letter-spacing:.5px;font-size:18px}.clock{font-variant-numeric:tabular-nums;color:#fff;font-size:clamp(21px,6vw,29px);font-weight:950;letter-spacing:1px;background:#17334d;border:1px solid #3a6282;border-radius:12px;padding:8px 12px;min-width:118px;text-align:center;box-shadow:0 0 18px #1e83c933}.card{background:linear-gradient(145deg,#12253a,#0d1b2b);border:1px solid var(--line);border-radius:17px;padding:15px;margin:11px 0;box-shadow:0 8px 28px #0002}.hero{text-align:center;padding:20px 15px}.eyebrow{font-size:11px;letter-spacing:1.2px;color:var(--muted);font-weight:800}.status{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:12px;font-weight:800}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #31d18a}.big{font-size:34px;font-weight:900;letter-spacing:-1px;margin:7px 0}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#0a1928;border:1px solid #20364b;border-radius:13px;padding:12px;min-width:0}.metric b{display:block;font-size:20px;margin-top:4px;font-variant-numeric:tabular-nums}.metric span{font-size:10px;color:var(--muted);letter-spacing:.7px;font-weight:800}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.sectionhead h2{font-size:14px;margin:0}.pill{font-size:10px;border:1px solid var(--line);border-radius:99px;padding:5px 8px;color:var(--muted)}button{border:0;border-radius:12px;background:#1e83c9;color:white;font-weight:800;padding:12px 15px;font-size:13px;cursor:pointer}button.secondary{background:#20354a;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.55}.actions{display:flex;gap:8px;flex-wrap:wrap}.estimate{border-radius:14px;padding:13px;background:#0b1a29;border:1px solid var(--line)}.estimatehead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}.estimatehead .eyebrow{min-width:0}.inlineTarget{flex:0 0 auto;color:#c8e5fb;background:#17334a;border:1px solid #315875;border-radius:8px;padding:5px 7px;font-size:clamp(12px,3.4vw,15px);font-weight:850;letter-spacing:.25px;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}.estimate strong{font-size:25px;display:block;margin:5px 0}.targettime{display:block!important;margin-top:9px!important;padding:10px 10px;border-radius:10px;background:linear-gradient(135deg,#142d43,#1a3b55);border:1px solid #345b78;color:#f4f9ff;font-size:clamp(21px,6vw,25px)!important;font-weight:850;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:.6px;text-align:center;overflow-wrap:anywhere;box-shadow:inset 0 1px 0 #ffffff0b}.targettime::before{content:"HEURE CIBLE";display:block;color:#9fc8e8;font-size:9px;font-weight:800;letter-spacing:1.1px;margin-bottom:4px}.estimate .targettime{min-height:0}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.hidden{display:none!important}.bar{height:7px;background:#20364b;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--green);width:0}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #20364b;white-space:nowrap}th{color:var(--muted);font-size:10px;letter-spacing:.5px}.nav{display:flex;gap:8px}.nav button{flex:1}.notice{border-left:3px solid var(--amber);padding:9px 11px;background:#1d2430;border-radius:8px;color:#c8d3df}.foot{text-align:center;color:var(--muted);font-size:10px;margin:18px 0}.signalrow{display:flex;justify-content:space-between;gap:8px;align-items:center}.signalrow b{font-size:13px}.tag{font-size:10px;padding:4px 7px;border-radius:7px;background:#20364b}.tag.ok{color:var(--green)}.tag.fail{color:var(--red)}@media(min-width:600px){.clock{font-size:30px}.targettime{font-size:25px!important}main{padding-top:24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero .big{font-size:42px}}
+
+/* Finition visuelle Lucky Jet : couleurs lumineuses et animations discrètes */
+:root{--jet-cyan:#45d7ff;--jet-blue:#268bff;--jet-purple:#8a6cff;--jet-gold:#ffbf55}
+body{background:radial-gradient(ellipse at 12% 0%,#173d68 0,transparent 34%),radial-gradient(ellipse at 92% 12%,#3a1e58 0,transparent 30%),linear-gradient(160deg,#06111f,#091b30 55%,#10172d);background-size:140% 140%;animation:jetBg 18s ease-in-out infinite alternate}
+@keyframes jetBg{from{background-position:0% 0%,100% 0%,0% 50%}to{background-position:35% 15%,65% 30%,100% 50%}}
+.card{background:linear-gradient(145deg,#142b45eF,#0b1a2ded);border-color:#294d70;box-shadow:0 9px 26px #0004,0 0 0 1px #4dbbff0a;transition:border-color .25s,box-shadow .25s}
+.card:focus-within,.card:hover{border-color:#3978a5;box-shadow:0 10px 30px #0005,0 0 18px #2c9de51a}
+.estimate{position:relative;overflow:hidden;background:linear-gradient(145deg,#10263b,#0a1727);border-color:#31516e;box-shadow:inset 0 1px 0 #ffffff0a}
+.estimate:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--jet-cyan),var(--jet-purple));opacity:.9}
+.estimate:nth-child(2):before{background:linear-gradient(180deg,#39e6a0,#168e74)}
+.estimate:nth-child(3):before{background:linear-gradient(180deg,#ffc65c,#ff7c49)}
+.estimatehead .eyebrow{color:#b8d6f2}
+.inlineTarget{color:#e5f6ff;background:linear-gradient(135deg,#173c5c,#26345f);border-color:#397ca9;box-shadow:0 0 12px #36baff20}
+.targettime{background:linear-gradient(115deg,#153d59,#24345c 55%,#38294f)!important;border-color:#477ba5!important;box-shadow:inset 0 1px 0 #ffffff12,0 0 14px #2b9ee51c!important}
+.estimate:nth-child(2) .targettime{background:linear-gradient(115deg,#103d3a,#174c4a)!important;border-color:#328c76!important}
+.estimate:nth-child(3) .targettime{background:linear-gradient(115deg,#4a321d,#4a2940)!important;border-color:#a36a3b!important}
+.estimate strong{letter-spacing:.2px;text-shadow:0 0 14px #ffffff12}
+.estimate:nth-child(2) strong{color:#4be5a6!important;text-shadow:0 0 13px #35d99a33}
+.estimate:nth-child(3) strong{color:#ffc16b!important;text-shadow:0 0 13px #ff9d4233}
+.hero{border-color:#35618a;background:linear-gradient(135deg,#173a58,#101d39 58%,#211d3d)}
+.hero .big{color:#eaf8ff;text-shadow:0 0 18px #39baff38}
+.status .dot{animation:jetPulse 2.1s ease-in-out infinite}
+@keyframes jetPulse{0%,100%{box-shadow:0 0 5px #31d18a;opacity:.85}50%{box-shadow:0 0 14px #31d18a,0 0 22px #31d18a66;opacity:1}}
+button{background:linear-gradient(135deg,#218dd1,#2463bd);box-shadow:0 4px 13px #167ac533;transition:transform .18s,filter .18s}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+button.secondary{background:linear-gradient(135deg,#263d59,#263052);border-color:#3a5879}
+.metric{background:linear-gradient(145deg,#10253a,#0b1929);border-color:#284763}
+.metric b{color:#e7f5ff}
+.pill,.tag{background:#1a3048;border-color:#35516d;color:#c5def3}
+.bar i{background:linear-gradient(90deg,#2fd69a,#39c5ff)}
+.notice{background:#292536;border-left-color:#ffc05a}
+@media(prefers-reduced-motion:reduce){body,.status .dot{animation:none!important}button,.card{transition:none!important}}
 </style>
 </head>
 <body>
@@ -35,8 +66,9 @@ main{width:min(100%,760px);margin:auto;padding:16px 13px 40px}.top{display:flex;
  <div class="card">
   <div class="sectionhead"><h2>ESTIMATIONS STATISTIQUES</h2><span class="pill">NON GARANTIES</span></div>
   <div class="grid">
-   <div class="estimate"><div class="eyebrow">ASSURANCE — PRUDENTE</div><strong class="green" id="assure">—</strong><div class="small muted" id="assureInfo">En attente de données suffisantes.</div></div>
-   <div class="estimate"><div class="eyebrow">NON-ASSURANCE — EXPÉRIMENTALE</div><strong class="amber" id="non">—</strong><div class="small muted" id="nonInfo">Estimation exploratoire.</div></div>
+   <div class="estimate"><div class="estimatehead"><span class="eyebrow">CODE 1 — RÉFÉRENCE</span><span class="inlineTarget" id="referenceTime">—</span></div><strong id="reference">—</strong><div class="small muted" id="referenceInfo">Calcul indépendant.</div></div>
+   <div class="estimate"><div class="estimatehead"><span class="eyebrow">CODE 2 — ASSURANCE</span><span class="inlineTarget" id="assureTime">—</span></div><strong class="green" id="assure">—</strong><div class="small muted" id="assureInfo">Calcul indépendant prudent.</div></div>
+   <div class="estimate"><div class="estimatehead"><span class="eyebrow">CODE 3 — NON-ASSURANCE</span><span class="inlineTarget" id="nonTime">—</span></div><strong class="amber" id="non">—</strong><div class="small muted" id="nonInfo">Calcul indépendant expérimental.</div></div>
   </div>
  </div>
  <div class="card">
@@ -54,14 +86,20 @@ main{width:min(100%,760px);margin:auto;padding:16px 13px 40px}.top{display:flex;
  <div class="nav"><button class="secondary" id="homeBtn">← HOME</button><button id="refreshV6">ACTUALISER</button></div>
  <div class="card hero">
   <div class="status"><i class="dot"></i><span id="v6state">ANALYSE STATISTIQUE</span></div>
-  <div class="eyebrow" style="margin-top:12px">ESTIMATION EXPÉRIMENTALE — PROCHAINE MANCHE</div>
+  <div class="eyebrow" style="margin-top:12px">TROIS CALCULS — DEUX HORIZONS DE MANCHES</div>
   <div class="big" id="heroValue">—</div>
   <div class="small muted" id="heroInfo">Calcul en attente de données.</div>
   <div class="small muted" style="margin-top:10px" id="cycleInfo">Aucun signal publié.</div>
  </div>
  <div class="grid">
-  <div class="estimate"><div class="eyebrow">ASSURANCE — PRUDENTE</div><strong class="green" id="v6A">—</strong><div class="small muted" id="v6Ainfo">—</div></div>
-  <div class="estimate"><div class="eyebrow">NON-ASSURANCE — EXPÉRIMENTALE</div><strong class="amber" id="v6B">—</strong><div class="small muted" id="v6Binfo">—</div></div>
+  <div class="estimate"><div class="estimatehead"><span class="eyebrow">CODE 1 — RÉFÉRENCE</span><span class="inlineTarget" id="v6Rtime">—</span></div><strong id="v6R">—</strong><div class="small muted" id="v6Rinfo">—</div></div>
+  <div class="estimate"><div class="estimatehead"><span class="eyebrow">CODE 2 — ASSURANCE</span><span class="inlineTarget" id="v6Atime">—</span></div><strong class="green" id="v6A">—</strong><div class="small muted" id="v6Ainfo">—</div></div>
+  <div class="estimate"><div class="estimatehead"><span class="eyebrow">CODE 3 — NON-ASSURANCE</span><span class="inlineTarget" id="v6Btime">—</span></div><strong class="amber" id="v6B">—</strong><div class="small muted" id="v6Binfo">—</div></div>
+ </div>
+ <div class="card">
+  <div class="sectionhead"><h2>ÉMISSION DES TROIS CODES</h2><span class="pill">HEURE EXACTE</span></div>
+  <div class="small muted" id="signalClock">Heures cibles calculées à partir des intervalles récents observés.</div>
+  <div class="small muted" id="lastEmission">Aucun signal émis pour le moment.</div>
  </div>
  <div class="card">
   <div class="sectionhead"><h2>MATH ENGINE</h2><span class="pill">DESCRIPTIF, PAS PRÉDICTIF</span></div>
@@ -82,8 +120,8 @@ main{width:min(100%,760px);margin:auto;padding:16px 13px 40px}.top{display:flex;
   <div class="grid">
    <div class="metric"><span>SIGNAUX VÉRIFIÉS</span><b id="verified">0</b></div>
    <div class="metric"><span>EN ATTENTE</span><b id="waiting">0</b></div>
-   <div class="metric"><span>RÉUSSITES PRUDENTES</span><b id="winsA">0</b></div>
-   <div class="metric"><span>RÉUSSITES EXPÉRIMENTALES</span><b id="winsB">0</b></div>
+   <div class="metric"><span>RÉUSSITES CODE 2</span><b id="winsA">0</b></div>
+   <div class="metric"><span>RÉUSSITES CODE 3</span><b id="winsB">0</b></div>
   </div>
   <div class="small muted" style="margin:12px 0" id="rateInfo">Taux calculés uniquement sur les signaux vérifiés.</div>
   <div id="signalHistory" class="small muted">Aucun signal enregistré.</div>
@@ -150,14 +188,22 @@ function analyze(){
  const intMed=median(intervals),cv=sd/avg;
  // Two deterministic display thresholds based on recent log-distribution quantiles.
  const recent=rounds.slice(0,60).map(r=>r.value),recentLogs=recent.map(Math.log);
+ const reference=Math.max(1.05,Math.min(3.00,Math.exp(quantile(recentLogs,.50)*.80)));
  const safe=Math.max(1.10,Math.min(1.75,Math.exp(quantile(recentLogs,.25)*.65)));
  const experimental=Math.max(safe+.10,Math.min(3.50,Math.exp(quantile(recentLogs,.65)*.85)));
  const confidence=Math.round(clamp((Math.min(a.length,100)/100)*55+(1-clamp(cv/3,0,1))*25+(intervals.length>=10?20:intervals.length*2),0,100));
- return {a,avg,med,sd,rms,geo,q25,q65,cv,intMed,intervals,safe,experimental,confidence};
+ return {a,avg,med,sd,rms,geo,q25,q65,cv,intMed,intervals,reference,safe,experimental,confidence};
 }
 function timeText(r){if(r.ms===null)return r.rawTime||"Heure indisponible";return new Date(r.ms).toISOString().replace("T"," ").replace(".000Z"," UTC").replace("Z"," UTC");}
+function exactUtc(ms){return Number.isFinite(ms)?new Date(ms).toISOString().replace("T"," ").replace(".000Z"," UTC").replace("Z"," UTC"):"Heure indisponible";}
+function targetTimes(z){
+ const interval=Number.isFinite(z.intMed)&&z.intMed>0?clamp(z.intMed,5,600):null;
+ const anchor=Math.max(Date.now(),rounds[0]?.ms??Date.now());
+ if(!interval)return {next:null,after:null,interval:null};
+ return {next:anchor+interval*1000,after:anchor+interval*2000,interval};
+}
 function save(){try{localStorage.setItem(STORE,JSON.stringify({signals:signals.slice(0,150)}));}catch(e){}}
-function restore(){try{let x=JSON.parse(localStorage.getItem(STORE)||"{}");if(Array.isArray(x.signals))signals=x.signals;}catch(e){}}
+function restore(){try{let x=JSON.parse(localStorage.getItem(STORE)||"{}");if(Array.isArray(x.signals))signals=x.signals;const latest=signals.find(s=>s.emittedMs);if(latest)lastSignalBase=new Date(latest.emittedMs).toISOString().slice(0,16);}catch(e){}}
 function render(){
  const z=analyze();
  $("count").textContent=rounds.length;
@@ -165,20 +211,31 @@ function render(){
  $("liveInfo").textContent=lastLiveAt?"Dernière réponse live : "+new Date(lastLiveAt).toLocaleTimeString("fr-FR"):"En attente du flux live.";
  $("historyInfo").textContent=rounds.length+" manches";
  $("engine").textContent=lastFetchError?"CONNEXION À VÉRIFIER":rounds.length?"MOTEUR DISPONIBLE":"EN ATTENTE DES DONNÉES";
+ $("engineInfo").textContent=lastFetchError?"CONNEXION À VÉRIFIER":rounds.length?"MOTEUR DISPONIBLE":"EN ATTENTE DES DONNÉES";
  $("engineInfo").textContent=lastFetchError?lastFetchError:(rounds.length?"Données reçues depuis GameData365 via le Worker.":"Aucun résultat exploitable reçu.");
- $("homeMain").textContent=z?fmt(z.safe,2)+"×":"—";
- if(!z){["avg","med","assure","non"].forEach(id=>$(id).textContent="—");return;}
+ $("homeMain").textContent=z?fmt(z.reference,2)+"×":"—";
+ if(!z){["avg","med","reference","assure","non"].forEach(id=>$(id).textContent="—");return;}
  $("avg").textContent=fmt(z.avg)+"×";$("med").textContent=fmt(z.med)+"×";
- $("assure").textContent=fmt(z.safe,2)+"×";$("assureInfo").textContent="Seuil prudent calculé sur les quantiles récents.";
- $("non").textContent=fmt(z.experimental,2)+"×";$("nonInfo").textContent="Seuil exploratoire, plus variable et non garanti.";
+ $("reference").textContent=fmt(z.reference,2)+"×";$("referenceInfo").textContent="Code 1 : médiane logarithmique récente, calcul indépendant.";
+ $("assure").textContent=fmt(z.safe,2)+"×";$("assureInfo").textContent="Code 2 : seuil prudent calculé sur les quantiles récents.";
+ $("non").textContent=fmt(z.experimental,2)+"×";$("nonInfo").textContent="Code 3 : seuil exploratoire, plus variable et non garanti.";
+ const targets=targetTimes(z),nextLabel=targets.next?new Date(targets.next).toISOString().slice(11,19)+" UTC":"—",afterLabel=targets.after?new Date(targets.after).toISOString().slice(11,19)+" UTC":"—";
+ $("referenceTime").textContent=afterLabel;
+ $("assureTime").textContent=nextLabel;
+ $("nonTime").textContent=nextLabel;
  $("bins").innerHTML="";
  const groups=[["1,00–1,49×",1,1.5],["1,50–1,99×",1.5,2],["2–4,99×",2,5],["5–9,99×",5,10],["10× et +",10,Infinity]];
  groups.forEach(([label,l,h])=>{let n=z.a.filter(v=>v>=l&&v<h).length,p=n/z.a.length*100;let d=document.createElement("div");d.style.margin="9px 0";d.innerHTML=`<div class="signalrow"><span>${label}</span><b>${n} · ${p.toFixed(1)}%</b></div><div class="bar"><i style="width:${p}%"></i></div>`;$("bins").appendChild(d);});
  $("rounds").innerHTML=rounds.slice(0,20).map((r,i)=>{let gap=i<rounds.length-1&&r.ms!==null&&rounds[i+1].ms!==null?(r.ms-rounds[i+1].ms)/1000:null;return `<tr><td>${timeText(r)}</td><td>${fmt(r.value,2)}×</td><td>${gap!==null&&gap>0?Math.round(gap)+" s":"—"}</td></tr>`;}).join("")||'<tr><td colspan="3">Aucune manche.</td></tr>';
- $("heroValue").textContent=fmt(z.safe,2)+"×";
- $("heroInfo").textContent=`Estimation prudente calculée sur ${z.a.length} résultats reçus.`;
- $("v6A").textContent=fmt(z.safe,2)+"×";$("v6Ainfo").textContent="Quantile récent pondéré, affichage prudent.";
- $("v6B").textContent=fmt(z.experimental,2)+"×";$("v6Binfo").textContent="Estimation expérimentale, variabilité supérieure.";
+ $("heroValue").textContent=fmt(z.reference,2)+"×";
+ $("heroInfo").textContent=`Code 1 — référence : calcul indépendant sur ${z.a.length} résultats reçus.`;
+ $("v6R").textContent=fmt(z.reference,2)+"×";$("v6Rinfo").textContent="Code 1 — référence, calcul indépendant.";
+ $("v6A").textContent=fmt(z.safe,2)+"×";$("v6Ainfo").textContent="Code 2 — Assurance, calcul prudent indépendant.";
+ $("v6B").textContent=fmt(z.experimental,2)+"×";$("v6Binfo").textContent="Code 3 — Non-Assurance, calcul expérimental indépendant.";
+ $("v6Rtime").textContent=afterLabel;
+ $("v6Atime").textContent=nextLabel;
+ $("v6Btime").textContent=nextLabel;
+ $("signalClock").textContent=targets.interval?`Intervalle médian observé : ${fmt(targets.interval,1)} s. Les heures cibles sont des estimations UTC, pas des horaires garantis.`:"Horaires cibles indisponibles : horodatages de manches insuffisants.";
  $("mGeo").textContent=fmt(z.geo)+"×";$("mRms").textContent=fmt(z.rms)+"×";$("mSD").textContent=fmt(z.sd)+"×";$("mCV").textContent=fmt(z.cv*100,1)+"%";
  $("mQ25").textContent=fmt(z.q25)+"×";$("mQ65").textContent=fmt(z.q65)+"×";$("mInterval").textContent=Number.isFinite(z.intMed)?fmt(z.intMed,1)+" s":"—";$("mConfidence").textContent=z.confidence+"/100";
  $("mathExplain").textContent=`Analyse de ${z.a.length} manches. Les intervalles sont calculés à partir des horodatages disponibles ; aucune cadence fixe n’est supposée. Indice de stabilité descriptif, pas une probabilité de réussite.`;
@@ -186,29 +243,61 @@ function render(){
  renderSignals();
 }
 function renderSignals(){
- let verified=signals.filter(s=>s.actual!==null&&s.actual!==undefined),pending=signals.filter(s=>s.actual===null||s.actual===undefined);
- let wa=verified.filter(s=>s.actual>=s.a).length,wb=verified.filter(s=>s.actual>=s.b).length;
- $("verified").textContent=verified.length;$("waiting").textContent=pending.length;$("winsA").textContent=wa;$("winsB").textContent=wb;
- $("rateInfo").textContent=`Taux prudent : ${verified.length?fmt(wa/verified.length*100,1)+"%":"—"} · expérimental : ${verified.length?fmt(wb/verified.length*100,1)+"%":"—"}`;
- $("signalHistory").innerHTML=signals.length?signals.slice(0,20).map(s=>`<div class="metric" style="margin:7px 0"><div class="signalrow"><b>Signal #${s.n} · ${s.time}</b><span class="tag ${s.actual===null?"":s.actual>=s.a?"ok":"fail"}">${s.actual===null?"EN ATTENTE": "RÉSULTAT REÇU"}</span></div><div class="small muted">Prudent ${fmt(s.a)}× · Expérimental ${fmt(s.b)}× · Base ${fmt(s.base)}×</div><div class="small">${s.actual===null?"En attente de la prochaine manche réelle.":`Résultat réel : ${fmt(s.actual)}× · prudent ${s.actual>=s.a?"réussi":"non atteint"} · expérimental ${s.actual>=s.b?"réussi":"non atteint"}`}</div></div>`).join(""):"Aucun signal enregistré.";
+ const verified=signals.filter(s=>s.actual!==null&&s.actual!==undefined);
+ const pending=signals.filter(s=>s.actual===null||s.actual===undefined);
+ const wins=code=>verified.filter(s=>s.code===code&&s.actual>=s.target).length;
+ const count=code=>verified.filter(s=>s.code===code).length;
+ $("verified").textContent=verified.length;
+ $("waiting").textContent=pending.length;
+ $("winsA").textContent=wins("C2");
+ $("winsB").textContent=wins("C3");
+ $("rateInfo").textContent=`Code 2 : ${count("C2")?fmt(wins("C2")/count("C2")*100,1)+"%":"—"} · Code 3 : ${count("C3")?fmt(wins("C3")/count("C3")*100,1)+"%":"—"} · Code 1 suivi séparément dans l’historique.`;
+ $("signalHistory").innerHTML=signals.length?signals.slice(0,24).map(s=>{
+   const pending=s.actual===null||s.actual===undefined;
+   const ok=!pending&&s.actual>=s.target;
+   return `<div class="metric" style="margin:7px 0"><div class="signalrow"><b>${s.code} — ${s.label}</b><span class="tag ${pending?"":ok?"ok":"fail"}">${pending?"EN ATTENTE":ok?"RÉUSSI":"NON ATTEINT"}</span></div><div class="small muted">Cote ${fmt(s.target,2)}× · Émis le ${s.time} · Cible : ${s.targetTime||"heure non disponible"}</div><div class="small">${pending?`En attente de la ${Number(s.roundOffset)===2?"deuxième":"prochaine"} manche réelle visée.`:`Résultat réel : ${fmt(s.actual,2)}× · ${s.actualTime||""}`}</div></div>`;
+ }).join(""):"Aucun signal enregistré.";
 }
 function verifyNew(newest){
  if(!newest)return;
- for(const s of signals){if(s.actual!==null)continue;if(key({id:s.baseId,ms:s.baseMs,value:s.base})===key(newest))continue;
-   if(s.baseMs!==null&&newest.ms!==null&&newest.ms<=s.baseMs)continue;
-   if(s.baseMs===null&&newest.ms===null&&newest.value===s.base)continue;
-   s.actual=newest.value;s.actualTime=timeText(newest);s.verifiedAt=Date.now();
+ for(const sig of signals){
+  if(sig.actual!==null&&sig.actual!==undefined)continue;
+  const baseIndex=rounds.findIndex(r=>key(r)===sig.baseKey);
+  const offset=Number(sig.roundOffset)||1;
+  if(baseIndex<offset)continue;
+  const actual=rounds[baseIndex-offset];
+  if(!actual)continue;
+  sig.actual=actual.value;sig.actualTime=timeText(actual);sig.verifiedAt=Date.now();
  }
  save();
 }
 function publishSignal(){
  const z=analyze();if(!z||!rounds.length)return;
- const base=rounds[0],baseKey=key(base);
- if(baseKey===lastSignalBase)return;
- // Do not publish a new signal if the previous one is still waiting.
- if(signals.some(s=>s.actual===null))return;
- signals.unshift({n:(signals[0]?.n||0)+1,time:new Date().toLocaleTimeString("fr-FR"),base:base.value,baseId:base.id,baseMs:base.ms,a:z.safe,b:z.experimental,actual:null});
- lastSignalBase=baseKey;save();renderSignals();
+ const now=new Date(),minuteKey=now.toISOString().slice(0,16);
+ if(lastSignalBase===minuteKey)return;
+ const emittedMs=now.getTime();
+ const emitted=now.toISOString().replace("T"," ").replace(".000Z"," UTC").replace("Z"," UTC");
+ const base=rounds[0],baseKey=key(base),targets=targetTimes(z);
+ const cycle=(signals.reduce((m,s)=>Math.max(m,Number(s.cycle)||0),0)+1);
+ const entries=[
+  {code:"C1",label:"CODE 1 — RÉFÉRENCE",target:z.reference,roundOffset:2,targetMs:targets.after},
+  {code:"C2",label:"CODE 2 — ASSURANCE",target:z.safe,roundOffset:1,targetMs:targets.next},
+  {code:"C3",label:"CODE 3 — NON-ASSURANCE",target:z.experimental,roundOffset:1,targetMs:targets.next}
+ ];
+ for(const item of entries){
+  signals.unshift({n:cycle,cycle,code:item.code,label:item.label,target:item.target,time:emitted,emittedMs,base:base.value,baseKey,roundOffset:item.roundOffset,targetMs:item.targetMs,targetTime:exactUtc(item.targetMs),actual:null});
+ }
+ lastSignalBase=minuteKey;
+ $("lastEmission").textContent=`Émis : ${emitted} · C2/C3 visent la prochaine manche (${exactUtc(targets.next)}) · C1 vise la suivante (${exactUtc(targets.after)}).`;
+ save();renderSignals();
+}
+function scheduledTick(){
+ const now=new Date();
+ const next=new Date(now);
+ next.setUTCMinutes(now.getUTCMinutes()+1,3,0);
+ const sec=now.getUTCSeconds();
+ $("signalClock").textContent=`Prochaine émission des codes : ${next.toISOString().slice(0,19).replace("T"," ")} UTC. Les cibles de manche sont calculées séparément.`;
+ if(sec===3&&now.getUTCMilliseconds()<900&&rounds.length>=5)publishSignal();
 }
 async function fetchJson(path){
  const res=await fetch(WORKER+path,{method:"GET",cache:"no-store",headers:{"Accept":"application/json"}});
@@ -230,15 +319,15 @@ async function refreshData(){
   const newest=rounds[0];
   if(newest&&key(newest)!==lastSeenKey){if(lastSeenKey)verifyNew(newest);lastSeenKey=key(newest);}
   lastFetchError="";
-  if(rounds.length>=5)publishSignal();
+  if(rounds.length>=5)scheduledTick();
  }catch(e){lastFetchError="Échec de récupération : "+(e.message||"erreur réseau")+". Vérifie la connexion au Worker.";}
  finally{busy=false;$("refresh").disabled=false;render();}
 }
 function show(which){$("home").classList.toggle("hidden",which!=="home");$("v6").classList.toggle("hidden",which!=="v6");}
 $("refresh").addEventListener("click",refreshData);$("refreshV6").addEventListener("click",refreshData);
 $("openV6").addEventListener("click",()=>show("v6"));$("homeBtn").addEventListener("click",()=>show("home"));
-function tick(){ $("clock").textContent=new Date().toLocaleTimeStringDate("fr-FR",{hour12:false,timeZone:"Africa/Abidjan"}); }
-restore();tick();setInterval(tick,1000);render();refreshData();setInterval(refreshData,30000);
+function tick(){ $("clock").textContent=new Date().toLocaleTimeString("fr-FR",{hour12:false,timeZone:"Africa/Abidjan"}); }
+restore();tick();setInterval(tick,1000);render();refreshData();setInterval(refreshData,30000);setInterval(scheduledTick,250);
 </script>
 </body>
 </html>
